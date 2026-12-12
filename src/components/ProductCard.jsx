@@ -106,7 +106,7 @@ export default function ProductCard({ product, images = [], onZoom }) {
             {formatPrice(product.price)}
           </p>
           <a
-            href={productWaLink(product.name)}
+            href={productWaLink(product.name, product.price)}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-2xl bg-cokelat px-3 py-2.5 text-sm font-bold text-krem transition hover:bg-cokelat-700 active:scale-[0.98]"

@@ -27,13 +27,15 @@ export function waLink(message) {
   return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`
 }
 
-/** Pesan otomatis untuk satu produk. */
-export function orderMessage(productName) {
-  return `Halo Gudang Kue, saya mau pesan ${productName}. Untuk tanggal: ...`
+/** Pesan otomatis untuk satu produk (menyertakan harga bila tersedia). */
+export function orderMessage(productName, price = null) {
+  const priceLabel = formatPrice(price)
+  const item = priceLabel !== 'Tanya harga' ? `${productName} (${priceLabel})` : productName
+  return `Halo Gudang Kue, saya mau pesan ${item}. Untuk tanggal: ...`
 }
 
-export function productWaLink(productName) {
-  return waLink(orderMessage(productName))
+export function productWaLink(productName, price = null) {
+  return waLink(orderMessage(productName, price))
 }
 
 export const GENERAL_WA_LINK = waLink('Halo Gudang Kue, saya mau tanya/pesan kue. Untuk tanggal: ...')

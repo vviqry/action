@@ -44,10 +44,15 @@ test('data awal products.json valid dan berisi 35 produk dalam 7 kategori', () =
     dessert: 4,
   })
   for (const p of validated) {
-    assert.equal(p.price, null)
-    assert.equal(formatPrice(p.price), 'Tanya harga')
+    assert.equal(typeof p.price, 'number')
+    assert.ok(p.price > 0)
+    assert.match(formatPrice(p.price), /^Rp \d{1,3}(?:\.\d{3})*$/)
     assert.deepEqual(p.images, [])
   }
+  const byId = Object.fromEntries(validated.map((p) => [p.id, p.price]))
+  assert.equal(byId['sweet-bread-roti-manis'], 7000)
+  assert.equal(byId['cake-pernikahan'], 1350000)
+  assert.equal(byId['white-chocolate-mango-panna-cotta'], 15000)
 })
 
 test('kategori filter sesuai spesifikasi', () => {
@@ -75,6 +80,13 @@ test('link WhatsApp dan pesan otomatis ter-encode dengan benar', () => {
   assert.equal(
     url,
     'https://wa.me/6285169175438?text=Halo%20Gudang%20Kue%2C%20saya%20mau%20pesan%20Cake%20%26%20Bolu%20Pandan.%20Untuk%20tanggal%3A%20...',
+  )
+  const msgWithPrice = orderMessage('Sweet Bread (Roti Manis)', 7000)
+  assert.equal(msgWithPrice, 'Halo Gudang Kue, saya mau pesan Sweet Bread (Roti Manis) (Rp 7.000). Untuk tanggal: ...')
+  const urlWithPrice = productWaLink('Sweet Bread (Roti Manis)', 7000)
+  assert.equal(
+    urlWithPrice,
+    'https://wa.me/6285169175438?text=Halo%20Gudang%20Kue%2C%20saya%20mau%20pesan%20Sweet%20Bread%20(Roti%20Manis)%20(Rp%207.000).%20Untuk%20tanggal%3A%20...',
   )
 })
 

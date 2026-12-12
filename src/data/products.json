@@ -4,7 +4,7 @@
     "name": "Sweet Bread (Roti Manis)",
     "category": "bread-roti",
     "description": "Roti manis homemade yang empuk dengan tekstur lembut dan aroma panggangan hangat.",
-    "price": null,
+    "price": 7000,
     "images": []
   },
   {
@@ -12,7 +12,7 @@
     "name": "Korean Garlic Cheese Bread",
     "category": "bread-roti",
     "description": "Roti lembut berisi krim keju gurih dengan siraman garlic butter yang harum.",
-    "price": null,
+    "price": 18000,
     "images": []
   },
   {
@@ -20,7 +20,7 @@
     "name": "Salt Bread (Shio Pan)",
     "category": "bread-roti",
     "description": "Roti mentega dengan bagian luar renyah, bagian dalam lembut, dan sentuhan garam laut gurih.",
-    "price": null,
+    "price": 12000,
     "images": []
   },
   {
@@ -28,7 +28,7 @@
     "name": "Croissant",
     "category": "pastry-viennoiserie",
     "description": "Pastry berlapis yang renyah di luar dan lembut beraroma mentega di dalam.",
-    "price": null,
+    "price": 15000,
     "images": []
   },
   {
@@ -36,7 +36,7 @@
     "name": "Danish Pastry",
     "category": "pastry-viennoiserie",
     "description": "Pastry berlapis renyah dan lembut dengan isian manis pilihan.",
-    "price": null,
+    "price": 15000,
     "images": []
   },
   {
@@ -44,7 +44,7 @@
     "name": "Cinnamon Roll",
     "category": "pastry-viennoiserie",
     "description": "Roti gulung lembut beraroma kayu manis yang hangat dan manis seimbang.",
-    "price": null,
+    "price": 12500,
     "images": []
   },
   {
@@ -52,7 +52,7 @@
     "name": "Puff Pastry (Chicken Ragout)",
     "category": "pastry-viennoiserie",
     "description": "Puff pastry renyah dengan isian ragout ayam yang gurih dan creamy.",
-    "price": null,
+    "price": 8000,
     "images": []
   },
   {
@@ -60,7 +60,7 @@
     "name": "Choux Paste (Kue Sus)",
     "category": "pastry-viennoiserie",
     "description": "Kue sus lembut berisi vla krim manis yang lumer di mulut.",
-    "price": null,
+    "price": 5500,
     "images": []
   },
   {
@@ -68,7 +68,7 @@
     "name": "Éclair",
     "category": "pastry-viennoiserie",
     "description": "Choux pastry memanjang berisi krim lembut dengan balutan glaze cokelat di atasnya.",
-    "price": null,
+    "price": 10000,
     "images": []
   },
   {
@@ -76,7 +76,7 @@
     "name": "Mini Fruit Pie",
     "category": "pie",
     "description": "Pie mini renyah dengan isian vla lembut dan topping buah segar.",
-    "price": null,
+    "price": 5500,
     "images": []
   },
   {
@@ -84,7 +84,7 @@
     "name": "Apple Pie",
     "category": "pie",
     "description": "Pie panggang renyah berisi potongan apel manis dengan aroma kayu manis hangat.",
-    "price": null,
+    "price": 12500,
     "images": []
   },
   {
@@ -92,7 +92,7 @@
     "name": "Waffle",
     "category": "breakfast-griddle",
     "description": "Waffle homemade yang renyah di luar dan lembut di dalam.",
-    "price": null,
+    "price": 15000,
     "images": []
   },
   {
@@ -100,7 +100,7 @@
     "name": "Pancake",
     "category": "breakfast-griddle",
     "description": "Pancake lembut dan mengembang, pas untuk sarapan atau teman minum teh.",
-    "price": null,
+    "price": 12500,
     "images": []
   },
   {
@@ -108,7 +108,7 @@
     "name": "Pancake Coklat",
     "category": "breakfast-griddle",
     "description": "Pancake lembut rasa cokelat yang manis dan nikmat disantap hangat.",
-    "price": null,
+    "price": 15000,
     "images": []
   },
   {
@@ -116,7 +116,7 @@
     "name": "Chocolate Sponge",
     "category": "everyday-cake",
     "description": "Bolu cokelat klasik yang ringan, empuk, dan beraroma cokelat.",
-    "price": null,
+    "price": 57500,
     "images": []
   },
   {
@@ -124,7 +124,7 @@
     "name": "Sponge Pandan & Strawberry",
     "category": "everyday-cake",
     "description": "Sponge cake lembut perpaduan rasa pandan wangi dan stroberi manis segar.",
-    "price": null,
+    "price": 52500,
     "images": []
   },
   {
@@ -132,7 +132,7 @@
     "name": "Butter Marble Butter Cake",
     "category": "everyday-cake",
     "description": "Butter cake marmer klasik dengan rasa mentega yang kaya dan motif cokelat.",
-    "price": null,
+    "price": 70000,
     "images": []
   },
   {
@@ -140,7 +140,7 @@
     "name": "Banana Cake",
     "category": "everyday-cake",
     "description": "Bolu pisang homemade yang harum, lembap, dan lembut di setiap gigitan.",
-    "price": null,
+    "price": 45000,
     "images": []
   },
   {
@@ -148,7 +148,7 @@
     "name": "Brown Sugar Butter Cake",
     "category": "everyday-cake",
     "description": "Butter cake lembut dengan aroma karamel khas brown sugar yang hangat.",
-    "price": null,
+    "price": 65000,
     "images": []
   },
   {
@@ -156,7 +156,7 @@
     "name": "Pandan Chiffon",
     "category": "everyday-cake",
     "description": "Chiffon pandan yang ringan dan mengembang dengan aroma pandan yang wangi.",
-    "price": null,
+    "price": 42500,
     "images": []
   },
   {
@@ -164,7 +164,7 @@
     "name": "Strawberry Chiffon",
     "category": "everyday-cake",
     "description": "Chiffon lembut dengan rasa dan aroma stroberi yang manis segar.",
-    "price": null,
+    "price": 47500,
     "images": []
   },
   {
@@ -172,7 +172,7 @@
     "name": "Chocolate Chiffon",
     "category": "everyday-cake",
     "description": "Chiffon cokelat yang ringan dan empuk dengan rasa cokelat seimbang.",
-    "price": null,
+    "price": 50000,
     "images": []
   },
   {
@@ -180,7 +180,7 @@
     "name": "Roll Tart (Bolu Gulung)",
     "category": "everyday-cake",
     "description": "Bolu gulung lembut dengan olesan isian di dalamnya, cocok untuk suguhan atau oleh-oleh.",
-    "price": null,
+    "price": 37500,
     "images": []
   },
   {
@@ -188,7 +188,7 @@
     "name": "Fudgy Brownies",
     "category": "everyday-cake",
     "description": "Brownies panggang bertekstur fudgy dengan rasa cokelat pekat.",
-    "price": null,
+    "price": 60000,
     "images": []
   },
   {
@@ -196,7 +196,7 @@
     "name": "Cake Ulang Tahun",
     "category": "whole-cake-torte",
     "description": "Kue ulang tahun dengan desain, warna, dan tulisan sesuai keinginanmu. Kirim contoh desain via WA.",
-    "price": null,
+    "price": 115000,
     "images": []
   },
   {
@@ -204,7 +204,7 @@
     "name": "Cake Pernikahan",
     "category": "whole-cake-torte",
     "description": "Kue pernikahan spesial dengan tampilan elegan yang bisa disesuaikan dengan tema acara.",
-    "price": null,
+    "price": 1350000,
     "images": []
   },
   {
@@ -212,7 +212,7 @@
     "name": "Mazashino Cake",
     "category": "whole-cake-torte",
     "description": "Cake spesial berlapis lembut dengan sentuhan ceri maraschino klasik.",
-    "price": null,
+    "price": 155000,
     "images": []
   },
   {
@@ -220,7 +220,7 @@
     "name": "Mocca Cheese Nut Cake",
     "category": "whole-cake-torte",
     "description": "Cake rasa moka dengan perpaduan keju gurih dan taburan kacang renyah.",
-    "price": null,
+    "price": 147500,
     "images": []
   },
   {
@@ -228,7 +228,7 @@
     "name": "Black Forest (Torte)",
     "category": "whole-cake-torte",
     "description": "Torte cokelat lembut berlapis krim, taburan serutan cokelat, dan ceri di atasnya.",
-    "price": null,
+    "price": 165000,
     "images": []
   },
   {
@@ -236,7 +236,7 @@
     "name": "Sacher Cake (Torte)",
     "category": "whole-cake-torte",
     "description": "Torte cokelat klasik dengan lapisan selai aprikot dan balutan cokelat yang kaya rasa.",
-    "price": null,
+    "price": 170000,
     "images": []
   },
   {
@@ -244,7 +244,7 @@
     "name": "Cake Chocolate Torte",
     "category": "whole-cake-torte",
     "description": "Torte cokelat berlapis lembut dengan cita rasa cokelat penuh untuk momen spesial.",
-    "price": null,
+    "price": 160000,
     "images": []
   },
   {
@@ -252,7 +252,7 @@
     "name": "Crème Brûlée",
     "category": "dessert",
     "description": "Custard lembut beraroma vanila dengan lapisan gula karamel renyah di atasnya.",
-    "price": null,
+    "price": 15000,
     "images": []
   },
   {
@@ -260,7 +260,7 @@
     "name": "Bread Pudding",
     "category": "dessert",
     "description": "Puding roti panggang yang hangat, lembut, dan manis gurih.",
-    "price": null,
+    "price": 12500,
     "images": []
   },
   {
@@ -268,7 +268,7 @@
     "name": "Bavarois (Strawberry Pudding)",
     "category": "dessert",
     "description": "Puding bavarois lembut dengan rasa stroberi yang creamy dan segar.",
-    "price": null,
+    "price": 11000,
     "images": []
   },
   {
@@ -276,7 +276,7 @@
     "name": "White Chocolate & Mango Panna Cotta",
     "category": "dessert",
     "description": "Panna cotta lembut dengan paduan cokelat putih manis dan saus mangga segar.",
-    "price": null,
+    "price": 15000,
     "images": []
   }
 ]
