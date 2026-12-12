@@ -4,7 +4,7 @@ import { WhatsAppIcon } from './icons.jsx'
 
 const STEPS = [
   { icon: CakeSlice, title: 'Pilih kue', text: 'Lihat katalog, lalu tekan "Pesan via WA" pada kue yang kamu mau.' },
-  { icon: CalendarDays, title: 'Pesan minimal H-3', text: 'Kirim tanggal & jam ambil paling lambat 3 hari sebelumnya, karena semua kue dibuat fresh.' },
+  { icon: CalendarDays, title: 'Tentukan jadwal', text: 'Kirim tanggal & jam ambil yang kamu inginkan, karena semua kue dibuat fresh.' },
   { icon: MessageCircle, title: 'Diskusi detail', text: 'Sampaikan ukuran, rasa, tulisan, atau contoh desain. Harga dikonfirmasi via chat.' },
   { icon: Wallet, title: 'Konfirmasi & ambil', text: 'Setelah pesanan dikonfirmasi, kue disiapkan sesuai jadwal. Ambil di Payakumbuh atau tanyakan pengantaran.' },
 ]
@@ -15,7 +15,7 @@ export default function HowToOrder() {
       <div className="rounded-3xl bg-cokelat px-5 py-7 text-krem shadow-hangat sm:px-8">
         <h2 id="cara-order-title" className="text-center text-2xl font-semibold">Cara Order</h2>
         <p className="mt-1 text-center text-sm font-semibold text-krem-200">
-          Pemesanan <span className="rounded-full bg-krem px-2 py-0.5 font-bold text-cokelat">minimal H-3</span>
+          Dibuat fresh sesuai pesanan
         </p>
         <ol className="mt-6 grid gap-3 sm:grid-cols-2">
           {STEPS.map((s, i) => (
