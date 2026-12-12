@@ -56,7 +56,7 @@ Katalog memiliki **Mode Edit** bawaan langsung di browser:
    - **Di HP**: **tap logo Gudang Kue 5 kali** berturut-turut dalam ~2,5 detik.
 2. **Mengedit menu**:
    - **Tambah** produk baru, **Ubah** detail produk, **Hapus** produk, atau **Naik/Turunkan** urutan tampil.
-   - Pilih foto (JPG/PNG/WebP, maks. 10 MB) — foto otomatis dikompres ke **WebP** di browser.
+   - Pilih hingga **3 foto** per produk (JPG/PNG/WebP, maks. 10 MB per foto) — foto otomatis dikompres ke **WebP** di browser, dan Anda bisa mengatur urutan foto utama.
    - Kosongkan harga agar tampil sebagai **"Tanya harga"**.
 3. **Draft lokal**:
    - Semua perubahan otomatis tersimpan di `localStorage` browser Anda saja sebagai draft (ditandai label **"Draft, belum dipublikasikan"**). Pengunjung lain belum melihat perubahan tersebut sampai Anda mem-publish ke GitHub.

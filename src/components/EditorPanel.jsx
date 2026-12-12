@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowDown,
+  ArrowLeft,
   ArrowUp,
   Download,
   FileJson,
@@ -76,9 +77,17 @@ export default function EditorPanel({ catalog, onClose }) {
   }
 
   function newImageFiles() {
-    return products
-      .filter((p) => p.image && images[p.image])
-      .map((p) => ({ path: `public${p.image}`, data: dataUrlToBytes(images[p.image]) }))
+    const seen = new Set()
+    const out = []
+    for (const p of products) {
+      for (const path of p.images) {
+        if (path && images[path] && !seen.has(path)) {
+          seen.add(path)
+          out.push({ path: `public${path}`, data: dataUrlToBytes(images[path]) })
+        }
+      }
+    }
+    return out
   }
 
   function productsJsonText() {
@@ -109,11 +118,16 @@ export default function EditorPanel({ catalog, onClose }) {
     const ids = new Set(products.map((p) => p.id))
     const isNew = !values.id
     const id = isNew ? uniqueId(values.name, ids) : values.id
-    let image = values.image
-    let nextImages = images
-    if (values.newImageData) {
-      image = `/images/products/${id}-${randomSuffix()}.webp`
-      nextImages = { ...images, [image]: values.newImageData }
+    const nextImages = { ...images }
+    const savedImages = []
+    for (const item of values.photos.slice(0, LIMITS.maxImagesPerProduct)) {
+      if (item.dataUrl) {
+        const path = `/images/products/${id}-${randomSuffix()}.webp`
+        nextImages[path] = item.dataUrl
+        savedImages.push(path)
+      } else if (item.path) {
+        savedImages.push(item.path)
+      }
     }
     const product = {
       id,
@@ -121,7 +135,7 @@ export default function EditorPanel({ catalog, onClose }) {
       category: values.category,
       description: values.description,
       price: values.price,
-      image,
+      images: savedImages,
     }
     const next = isNew ? [...products, product] : products.map((p) => (p.id === id ? product : p))
     if (commit(next, nextImages)) {
@@ -174,7 +188,7 @@ export default function EditorPanel({ catalog, onClose }) {
             <ProductForm
               key={form.id || 'new'}
               initial={form}
-              imageSrc={resolveImage(form.image)}
+              resolveImage={resolveImage}
               onCancel={() => setForm(null)}
               onSave={handleSaveForm}
             />
@@ -187,7 +201,7 @@ export default function EditorPanel({ catalog, onClose }) {
                   disabled={products.length >= LIMITS.maxProducts}
                   onClick={() => {
                     setNotice(null)
-                    setForm({ id: '', name: '', category: PRODUCT_CATEGORIES[0]?.id ?? 'bread-roti', description: '', price: null, image: '' })
+                    setForm({ id: '', name: '', category: PRODUCT_CATEGORIES[0]?.id ?? 'bread-roti', description: '', price: null, images: [] })
                   }}
                 >
                   <Plus className="size-4" /> Tambah
@@ -210,12 +224,13 @@ export default function EditorPanel({ catalog, onClose }) {
               <ul className="mt-4 space-y-2">
                 {products.map((p, i) => (
                   <li key={p.id} className="flex items-center gap-3 rounded-2xl bg-krem-50 p-2 ring-1 ring-krem-200">
-                    <ProductImage src={resolveImage(p.image)} alt={p.name} className="size-14 shrink-0 rounded-xl [&_svg]:size-6 [&_span]:hidden" />
+                    <ProductImage src={resolveImage(p.images[0])} alt={p.name} className="size-14 shrink-0 rounded-xl [&_svg]:size-6 [&_span]:hidden" />
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-bold">{p.name}</p>
                       <p className="truncate text-xs text-cokelat/75">
                         {categoryLabel(p.category)} · {formatPrice(p.price)}
-                        {p.image && images[p.image] ? ' · foto baru' : ''}
+                        {p.images.length > 0 ? ` · ${p.images.length} foto` : ''}
+                        {p.images.some((path) => images[path]) ? ' (baru)' : ''}
                       </p>
                     </div>
                     <div className="flex shrink-0 gap-1">
@@ -254,32 +269,51 @@ export default function EditorPanel({ catalog, onClose }) {
   )
 }
 
-function ProductForm({ initial, imageSrc, onCancel, onSave }) {
+function ProductForm({ initial, resolveImage, onCancel, onSave }) {
   const [name, setName] = useState(initial.name)
   const [category, setCategory] = useState(initial.category)
   const [priceText, setPriceText] = useState(initial.price ? String(initial.price) : '')
   const [description, setDescription] = useState(initial.description)
-  const [image, setImage] = useState(initial.image)
-  const [newImageData, setNewImageData] = useState('')
+  const [photos, setPhotos] = useState(() => (initial.images ?? []).map((path) => ({ path })))
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const fileRef = useRef(null)
 
-  const preview = newImageData || (image ? imageSrc : '')
-
-  async function onPickFile(e) {
-    const file = e.target.files?.[0]
+  async function onPickFiles(e) {
+    const files = Array.from(e.target.files ?? [])
     e.target.value = ''
-    if (!file) return
+    if (!files.length) return
+    const remaining = LIMITS.maxImagesPerProduct - photos.length
+    if (remaining <= 0) return
     setError('')
     setBusy(true)
     try {
-      setNewImageData(await compressToWebp(file))
+      const added = []
+      for (const file of files.slice(0, remaining)) {
+        added.push({ dataUrl: await compressToWebp(file) })
+      }
+      setPhotos((prev) => [...prev, ...added].slice(0, LIMITS.maxImagesPerProduct))
+      if (files.length > remaining) {
+        setError(`Maksimal ${LIMITS.maxImagesPerProduct} foto per produk; ${remaining} foto pertama ditambahkan.`)
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Foto gagal diproses.')
     } finally {
       setBusy(false)
     }
+  }
+
+  function movePhotoLeft(index) {
+    if (index <= 0) return
+    setPhotos((prev) => {
+      const next = [...prev]
+      ;[next[index - 1], next[index]] = [next[index], next[index - 1]]
+      return next
+    })
+  }
+
+  function removePhoto(index) {
+    setPhotos((prev) => prev.filter((_, i) => i !== index))
   }
 
   function submit(e) {
@@ -295,8 +329,7 @@ function ProductForm({ initial, imageSrc, onCancel, onSave }) {
       category,
       description: cleanText(description, LIMITS.descMax, { multiline: true }),
       price,
-      image: newImageData ? '' : image,
-      newImageData,
+      photos,
     })
   }
 
@@ -305,35 +338,71 @@ function ProductForm({ initial, imageSrc, onCancel, onSave }) {
       <h3 className="text-xl font-semibold">{initial.id ? `Ubah: ${initial.name}` : 'Tambah produk'}</h3>
 
       <div>
-        <span className="text-sm font-bold">Foto</span>
-        <div className="mt-1 flex items-center gap-3">
-          <ProductImage src={preview} alt={name || 'Produk'} className="size-24 shrink-0 rounded-2xl ring-1 ring-krem-200" />
-          <div className="flex flex-col items-start gap-2">
-            <button type="button" className={btnSoft} onClick={() => fileRef.current?.click()} disabled={busy}>
-              <ImagePlus className="size-4" />
-              {busy ? 'Mengompres…' : preview ? 'Ganti foto' : 'Pilih foto'}
-            </button>
-            {preview && (
-              <button
-                type="button"
-                className="text-xs font-bold text-red-800 underline underline-offset-2"
-                onClick={() => {
-                  setNewImageData('')
-                  setImage('')
-                }}
-              >
-                Hapus foto
-              </button>
-            )}
-            <span className="text-xs text-cokelat/75">JPG/PNG/WebP, maks 10 MB. Otomatis dikompres ke WebP.</span>
-          </div>
+        <div className="flex items-center justify-between">
+          <span className="text-sm font-bold">
+            Foto ({photos.length}/{LIMITS.maxImagesPerProduct})
+          </span>
+          <span className="text-xs text-cokelat/75">Maks {LIMITS.maxImagesPerProduct} foto</span>
         </div>
+        <div className="mt-2 grid grid-cols-3 gap-2">
+          {photos.map((item, i) => {
+            const src = item.dataUrl || resolveImage(item.path)
+            return (
+              <div key={`${item.path ?? 'new'}-${i}`} className="relative overflow-hidden rounded-2xl bg-krem-50 ring-1 ring-krem-200">
+                <ProductImage src={src} alt={`${name || 'Produk'} ${i + 1}`} className="aspect-square w-full" />
+                {i === 0 && (
+                  <span className="absolute top-1.5 left-1.5 rounded-full bg-cokelat/85 px-2 py-0.5 text-[10px] font-bold text-krem">
+                    Utama
+                  </span>
+                )}
+                <div className="absolute inset-x-1.5 bottom-1.5 flex justify-between gap-1">
+                  {i > 0 ? (
+                    <button
+                      type="button"
+                      onClick={() => movePhotoLeft(i)}
+                      aria-label={`Geser foto ${i + 1} ke kiri`}
+                      className="rounded-lg bg-krem/95 p-1 text-cokelat shadow ring-1 ring-krem-200 hover:bg-krem"
+                    >
+                      <ArrowLeft className="size-3.5" />
+                    </button>
+                  ) : (
+                    <span />
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => removePhoto(i)}
+                    aria-label={`Hapus foto ${i + 1}`}
+                    className="rounded-lg bg-krem/95 p-1 text-red-800 shadow ring-1 ring-krem-200 hover:bg-red-50"
+                  >
+                    <Trash2 className="size-3.5" />
+                  </button>
+                </div>
+              </div>
+            )
+          })}
+
+          {photos.length < LIMITS.maxImagesPerProduct && (
+            <button
+              type="button"
+              onClick={() => fileRef.current?.click()}
+              disabled={busy}
+              className="flex aspect-square flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-emas/60 bg-krem-50 p-2 text-center text-xs font-bold text-karamel transition hover:bg-krem-200 disabled:opacity-50"
+            >
+              <ImagePlus className="size-5" />
+              <span>{busy ? 'Mengompres…' : 'Tambah foto'}</span>
+            </button>
+          )}
+        </div>
+        <p className="mt-1.5 text-xs text-cokelat/75">
+          JPG/PNG/WebP, maks 10 MB per foto. Otomatis dikompres ke WebP.
+        </p>
         <input
           ref={fileRef}
           type="file"
+          multiple
           accept={LIMITS.inputImageTypes.join(',')}
           className="hidden"
-          onChange={onPickFile}
+          onChange={onPickFiles}
         />
       </div>
 

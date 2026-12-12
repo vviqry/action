@@ -46,7 +46,11 @@ export default function App() {
             {visible.map((p) => (
               <li key={p.id} className="flex">
                 <div className="flex w-full">
-                  <ProductCard product={p} imageSrc={resolveImage(p.image)} onZoom={setZoomed} />
+                  <ProductCard
+                    product={p}
+                    images={p.images.map(resolveImage).filter(Boolean)}
+                    onZoom={(index) => setZoomed({ product: p, index })}
+                  />
                 </div>
               </li>
             ))}
@@ -74,7 +78,12 @@ export default function App() {
       <Footer />
       <FloatingWa />
 
-      <Lightbox product={zoomed} src={zoomed ? resolveImage(zoomed.image) : ''} onClose={() => setZoomed(null)} />
+      <Lightbox
+        product={zoomed?.product ?? null}
+        images={zoomed ? zoomed.product.images.map(resolveImage).filter(Boolean) : []}
+        initialIndex={zoomed?.index ?? 0}
+        onClose={() => setZoomed(null)}
+      />
 
       {editorOpen && (
         <Suspense fallback={null}>

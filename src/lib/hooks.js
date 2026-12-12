@@ -27,7 +27,7 @@ function readDraft() {
 
 /** Buang foto draft yang sudah tidak dipakai produk mana pun. */
 function pruneImages(products, images) {
-  const used = new Set(products.map((p) => p.image).filter(Boolean))
+  const used = new Set(products.flatMap((p) => p.images ?? []).filter(Boolean))
   return Object.fromEntries(Object.entries(images).filter(([path]) => used.has(path)))
 }
 

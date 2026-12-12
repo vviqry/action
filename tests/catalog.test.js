@@ -46,6 +46,7 @@ test('data awal products.json valid dan berisi 35 produk dalam 7 kategori', () =
   for (const p of validated) {
     assert.equal(p.price, null)
     assert.equal(formatPrice(p.price), 'Tanya harga')
+    assert.deepEqual(p.images, [])
   }
 })
 
@@ -112,6 +113,19 @@ test('validasi menolak payload berbahaya, path traversal, dan data localStorage 
     v: 1,
     products: [
       { id: 'banana-cake', name: 'Banana Cake', category: 'everyday-cake', description: 'Enak', price: 45000, image: '/images/products/banana-cake-12ab34.webp' },
+      {
+        id: 'croissant',
+        name: 'Croissant',
+        category: 'pastry-viennoiserie',
+        description: 'Renyah',
+        price: 25000,
+        images: [
+          '/images/products/croissant-1.webp',
+          '/images/products/croissant-2.webp',
+          '/images/products/croissant-3.webp',
+          '/images/products/croissant-4.webp',
+        ],
+      },
       { id: 'BAD ID', name: 'Hacked', category: 'everyday-cake' },
     ],
     images: {
@@ -120,7 +134,9 @@ test('validasi menolak payload berbahaya, path traversal, dan data localStorage 
     },
   })
   assert.ok(draft)
-  assert.equal(draft.products.length, 1)
+  assert.equal(draft.products.length, 2)
+  assert.deepEqual(draft.products[0].images, ['/images/products/banana-cake-12ab34.webp'])
+  assert.equal(draft.products[1].images.length, 3)
   assert.deepEqual(Object.keys(draft.images), ['/images/products/banana-cake-12ab34.webp'])
 })
 

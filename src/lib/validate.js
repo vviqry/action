@@ -3,6 +3,7 @@ import { PRODUCT_CATEGORY_IDS } from './shop.js'
 
 export const LIMITS = {
   maxProducts: 200,
+  maxImagesPerProduct: 3,
   nameMax: 80,
   descMax: 300,
   priceMax: 100_000_000,
@@ -84,9 +85,26 @@ export function validateProduct(raw) {
     if (!Number.isInteger(raw.price) || raw.price < 0 || raw.price > LIMITS.priceMax) return null
     price = raw.price > 0 ? raw.price : null
   }
-  const image = raw.image === '' || raw.image == null ? '' : raw.image
-  if (image !== '' && !isValidImagePath(image)) return null
-  return { id, name, category: raw.category, description, price, image }
+  let rawImages = []
+  if (raw.images !== undefined) {
+    if (!Array.isArray(raw.images)) return null
+    rawImages = raw.images
+  } else if (raw.image !== undefined && raw.image !== null && raw.image !== '') {
+    if (typeof raw.image !== 'string') return null
+    rawImages = [raw.image]
+  }
+  const images = []
+  const seenImages = new Set()
+  for (const item of rawImages) {
+    if (item === '' || item == null) continue
+    if (!isValidImagePath(item)) return null
+    if (!seenImages.has(item)) {
+      seenImages.add(item)
+      images.push(item)
+      if (images.length >= LIMITS.maxImagesPerProduct) break
+    }
+  }
+  return { id, name, category: raw.category, description, price, images }
 }
 
 /** Validasi daftar produk; buang yang rusak/duplikat. */
