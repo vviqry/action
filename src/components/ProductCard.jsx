@@ -103,12 +103,16 @@ export default function ProductCard({ product, images = [], onZoom, onOrder }) {
           </p>
         )}
         <div className="mt-auto pt-3">
-          <p className={`font-display text-base font-semibold ${hasPrice ? 'text-cokelat' : 'text-karamel'}`}>
-            {formatPrice(product.price)}
-          </p>
-          {minOrder > 1 && (
-            <p className="mt-0.5 text-xs font-semibold text-karamel">Min. order: {minOrder} pcs</p>
-          )}
+          <div className="flex items-baseline justify-between gap-1">
+            <p className={`whitespace-nowrap font-display text-[13px] font-semibold sm:text-base ${hasPrice ? 'text-cokelat' : 'text-karamel'}`}>
+              {formatPrice(product.price)}
+            </p>
+            {minOrder > 1 && (
+              <p className="whitespace-nowrap text-[10px] font-semibold text-karamel sm:text-xs">
+                Min. order: {minOrder} pcs
+              </p>
+            )}
+          </div>
           <button
             type="button"
             onClick={() => onOrder?.(product)}
