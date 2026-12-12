@@ -1,6 +1,6 @@
 # Gudang Kue — Katalog Digital (Payakumbuh)
 
-Web katalog statis untuk ghost kitchen **Gudang Kue** (Payakumbuh, Sumatera Barat), dirancang mobile-first untuk dipasang di link bio Instagram [`@gudang.pastry`](https://www.instagram.com/gudang.pastry/).
+Web katalog statis untuk ghost kitchen **Gudang Kue** (Payakumbuh, Sumatera Barat), dirancang mobile-first untuk dipasang di link bio Instagram [`@gudang.kue`](https://www.instagram.com/gudang.kue/).
 
 - **Sepenuhnya statis**: React + Vite + Tailwind CSS + `lucide-react` (tanpa backend, database, login, atau API key).
 - **Font lokal**: Fredoka & Nunito dibundel lokal via `@fontsource` tanpa request ke server luar.
@@ -102,5 +102,5 @@ Agar perubahan dari Mode Edit tampil untuk semua pengunjung:
      - **Output Directory**: `dist`
    - Klik **Deploy**.
 3. **Pasang di Bio Instagram**:
-   - Salin URL `.vercel.app` (atau domain kustom Anda) ke bio Instagram `@gudang.pastry`.
+   - Salin URL `.vercel.app` (atau domain kustom Anda) ke bio Instagram `@gudang.kue`.
    - Setiap kali ada `git push` baru ke branch `main`, Vercel otomatis mem-build dan memperbarui situs.

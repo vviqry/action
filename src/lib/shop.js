@@ -1,7 +1,7 @@
 // Konfigurasi toko & helper WhatsApp (tanpa dependensi, bisa diuji dengan `npm test`).
 
 export const WA_NUMBER = '6285169175438'
-export const INSTAGRAM_HANDLE = 'gudang.pastry'
+export const INSTAGRAM_HANDLE = 'gudang.kue'
 export const INSTAGRAM_URL = `https://www.instagram.com/${INSTAGRAM_HANDLE}/`
 
 export const CATEGORIES = [

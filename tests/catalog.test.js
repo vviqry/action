@@ -67,7 +67,7 @@ test('kategori filter sesuai spesifikasi', () => {
 
 test('link WhatsApp dan pesan otomatis ter-encode dengan benar', () => {
   assert.equal(WA_NUMBER, '6285169175438')
-  assert.equal(INSTAGRAM_HANDLE, 'gudang.pastry')
+  assert.equal(INSTAGRAM_HANDLE, 'gudang.kue')
   const msg = orderMessage('Cake & Bolu Pandan')
   assert.equal(msg, 'Halo Gudang Kue, saya mau pesan Cake & Bolu Pandan. Untuk tanggal: ...')
   const url = productWaLink('Cake & Bolu Pandan')
