@@ -187,7 +187,7 @@ export default function EditorPanel({ catalog, onClose }) {
                   disabled={products.length >= LIMITS.maxProducts}
                   onClick={() => {
                     setNotice(null)
-                    setForm({ id: '', name: '', category: 'ulang-tahun', description: '', price: null, image: '' })
+                    setForm({ id: '', name: '', category: PRODUCT_CATEGORIES[0]?.id ?? 'bread-roti', description: '', price: null, image: '' })
                   }}
                 >
                   <Plus className="size-4" /> Tambah
@@ -345,7 +345,7 @@ function ProductForm({ initial, imageSrc, onCancel, onSave }) {
           onChange={(e) => setName(e.target.value)}
           maxLength={LIMITS.nameMax}
           required
-          placeholder="mis. Bolu Pisang"
+          placeholder="mis. Croissant"
         />
       </label>
 

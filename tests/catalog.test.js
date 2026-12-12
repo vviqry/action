@@ -26,21 +26,23 @@ const initialProducts = JSON.parse(
   readFileSync(new URL('../src/data/products.json', import.meta.url), 'utf8'),
 )
 
-test('data awal products.json valid dan berisi 6 produk yang diminta', () => {
+test('data awal products.json valid dan berisi 35 produk dalam 7 kategori', () => {
   const validated = validateProducts(initialProducts)
   assert.ok(validated)
-  assert.equal(validated.length, 6)
-  assert.deepEqual(
-    validated.map((p) => p.name),
-    [
-      'Black Forest',
-      'Bolu Pisang',
-      'Chiffon Pandan',
-      'Cake Moka Kacang',
-      'Custom Cake Ulang Tahun',
-      'Cake Tema Princess',
-    ],
-  )
+  assert.equal(validated.length, 35)
+  const counts = validated.reduce((acc, p) => {
+    acc[p.category] = (acc[p.category] ?? 0) + 1
+    return acc
+  }, {})
+  assert.deepEqual(counts, {
+    'bread-roti': 3,
+    'pastry-viennoiserie': 6,
+    pie: 2,
+    'breakfast-griddle': 3,
+    'everyday-cake': 10,
+    'whole-cake-torte': 7,
+    dessert: 4,
+  })
   for (const p of validated) {
     assert.equal(p.price, null)
     assert.equal(formatPrice(p.price), 'Tanya harga')
@@ -50,7 +52,16 @@ test('data awal products.json valid dan berisi 6 produk yang diminta', () => {
 test('kategori filter sesuai spesifikasi', () => {
   assert.deepEqual(
     CATEGORIES.map((c) => c.label),
-    ['Semua', 'Kue Ulang Tahun', 'Cake & Bolu', 'Kue Lebaran'],
+    [
+      'Semua',
+      'Bread / Roti',
+      'Pastry & Viennoiserie',
+      'Pie',
+      'Breakfast / Griddle',
+      'Everyday Cake / Bolu & Brownies',
+      'Whole Cake & Torte / Kue Spesial',
+      'Dessert',
+    ],
   )
 })
 
@@ -92,7 +103,7 @@ test('validasi menolak payload berbahaya, path traversal, dan data localStorage 
   assert.equal(isValidImageDataUrl('data:image/svg+xml;base64,PHN2Zz4='), false)
   assert.equal(isValidImageDataUrl('data:image/webp;base64,UklGRg=='), true)
 
-  assert.equal(validateProduct({ id: '../evil', name: 'X', category: 'cake-bolu' }), null)
+  assert.equal(validateProduct({ id: '../evil', name: 'X', category: 'bread-roti' }), null)
   assert.equal(validateProduct({ id: 'ok', name: 'X', category: 'tidak-ada' }), null)
   assert.equal(validateDraft({ v: 2, products: [] }), null)
   assert.equal(validateDraft('rusak'), null)
@@ -100,17 +111,17 @@ test('validasi menolak payload berbahaya, path traversal, dan data localStorage 
   const draft = validateDraft({
     v: 1,
     products: [
-      { id: 'bolu-pisang', name: 'Bolu Pisang', category: 'cake-bolu', description: 'Enak', price: 45000, image: '/images/products/bolu-pisang-12ab34.webp' },
-      { id: 'BAD ID', name: 'Hacked', category: 'cake-bolu' },
+      { id: 'banana-cake', name: 'Banana Cake', category: 'everyday-cake', description: 'Enak', price: 45000, image: '/images/products/banana-cake-12ab34.webp' },
+      { id: 'BAD ID', name: 'Hacked', category: 'everyday-cake' },
     ],
     images: {
-      '/images/products/bolu-pisang-12ab34.webp': 'data:image/webp;base64,UklGRg==',
+      '/images/products/banana-cake-12ab34.webp': 'data:image/webp;base64,UklGRg==',
       '/images/products/evil.png': 'data:image/png;base64,AAAA',
     },
   })
   assert.ok(draft)
   assert.equal(draft.products.length, 1)
-  assert.deepEqual(Object.keys(draft.images), ['/images/products/bolu-pisang-12ab34.webp'])
+  assert.deepEqual(Object.keys(draft.images), ['/images/products/banana-cake-12ab34.webp'])
 })
 
 test('slugify dan uniqueId menghasilkan ID aman tanpa duplikat', () => {

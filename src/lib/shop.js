@@ -6,9 +6,13 @@ export const INSTAGRAM_URL = `https://www.instagram.com/${INSTAGRAM_HANDLE}/`
 
 export const CATEGORIES = [
   { id: 'semua', label: 'Semua' },
-  { id: 'ulang-tahun', label: 'Kue Ulang Tahun' },
-  { id: 'cake-bolu', label: 'Cake & Bolu' },
-  { id: 'lebaran', label: 'Kue Lebaran' },
+  { id: 'bread-roti', label: 'Bread / Roti' },
+  { id: 'pastry-viennoiserie', label: 'Pastry & Viennoiserie' },
+  { id: 'pie', label: 'Pie' },
+  { id: 'breakfast-griddle', label: 'Breakfast / Griddle' },
+  { id: 'everyday-cake', label: 'Everyday Cake / Bolu & Brownies' },
+  { id: 'whole-cake-torte', label: 'Whole Cake & Torte / Kue Spesial' },
+  { id: 'dessert', label: 'Dessert' },
 ]
 
 /** Kategori yang boleh dipakai produk (tanpa "semua"). */

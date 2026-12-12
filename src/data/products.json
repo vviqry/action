@@ -1,49 +1,281 @@
 [
   {
-    "id": "black-forest",
-    "name": "Black Forest",
-    "category": "ulang-tahun",
-    "description": "Bolu cokelat lembut berlapis krim, taburan serutan cokelat, dan ceri di atasnya.",
+    "id": "sweet-bread-roti-manis",
+    "name": "Sweet Bread (Roti Manis)",
+    "category": "bread-roti",
+    "description": "Roti manis homemade yang empuk dengan tekstur lembut dan aroma panggangan hangat.",
     "price": null,
     "image": ""
   },
   {
-    "id": "bolu-pisang",
-    "name": "Bolu Pisang",
-    "category": "cake-bolu",
-    "description": "Bolu pisang homemade yang harum dan lembut, cocok untuk teman ngopi atau oleh-oleh.",
+    "id": "korean-garlic-cheese-bread",
+    "name": "Korean Garlic Cheese Bread",
+    "category": "bread-roti",
+    "description": "Roti lembut berisi krim keju gurih dengan siraman garlic butter yang harum.",
     "price": null,
     "image": ""
   },
   {
-    "id": "chiffon-pandan",
-    "name": "Chiffon Pandan",
-    "category": "cake-bolu",
-    "description": "Chiffon pandan yang ringan dan empuk dengan aroma pandan yang wangi.",
+    "id": "salt-bread-shio-pan",
+    "name": "Salt Bread (Shio Pan)",
+    "category": "bread-roti",
+    "description": "Roti mentega dengan bagian luar renyah, bagian dalam lembut, dan sentuhan garam laut gurih.",
     "price": null,
     "image": ""
   },
   {
-    "id": "cake-moka-kacang",
-    "name": "Cake Moka Kacang",
-    "category": "cake-bolu",
-    "description": "Cake rasa moka dengan taburan kacang yang gurih.",
+    "id": "croissant",
+    "name": "Croissant",
+    "category": "pastry-viennoiserie",
+    "description": "Pastry berlapis yang renyah di luar dan lembut beraroma mentega di dalam.",
     "price": null,
     "image": ""
   },
   {
-    "id": "custom-cake-ulang-tahun",
-    "name": "Custom Cake Ulang Tahun",
-    "category": "ulang-tahun",
+    "id": "danish-pastry",
+    "name": "Danish Pastry",
+    "category": "pastry-viennoiserie",
+    "description": "Pastry berlapis renyah dan lembut dengan isian manis pilihan.",
+    "price": null,
+    "image": ""
+  },
+  {
+    "id": "cinnamon-roll",
+    "name": "Cinnamon Roll",
+    "category": "pastry-viennoiserie",
+    "description": "Roti gulung lembut beraroma kayu manis yang hangat dan manis seimbang.",
+    "price": null,
+    "image": ""
+  },
+  {
+    "id": "puff-pastry-chicken-ragout",
+    "name": "Puff Pastry (Chicken Ragout)",
+    "category": "pastry-viennoiserie",
+    "description": "Puff pastry renyah dengan isian ragout ayam yang gurih dan creamy.",
+    "price": null,
+    "image": ""
+  },
+  {
+    "id": "choux-paste-kue-sus",
+    "name": "Choux Paste (Kue Sus)",
+    "category": "pastry-viennoiserie",
+    "description": "Kue sus lembut berisi vla krim manis yang lumer di mulut.",
+    "price": null,
+    "image": ""
+  },
+  {
+    "id": "eclair",
+    "name": "Éclair",
+    "category": "pastry-viennoiserie",
+    "description": "Choux pastry memanjang berisi krim lembut dengan balutan glaze cokelat di atasnya.",
+    "price": null,
+    "image": ""
+  },
+  {
+    "id": "mini-fruit-pie",
+    "name": "Mini Fruit Pie",
+    "category": "pie",
+    "description": "Pie mini renyah dengan isian vla lembut dan topping buah segar.",
+    "price": null,
+    "image": ""
+  },
+  {
+    "id": "apple-pie",
+    "name": "Apple Pie",
+    "category": "pie",
+    "description": "Pie panggang renyah berisi potongan apel manis dengan aroma kayu manis hangat.",
+    "price": null,
+    "image": ""
+  },
+  {
+    "id": "waffle",
+    "name": "Waffle",
+    "category": "breakfast-griddle",
+    "description": "Waffle homemade yang renyah di luar dan lembut di dalam.",
+    "price": null,
+    "image": ""
+  },
+  {
+    "id": "pancake",
+    "name": "Pancake",
+    "category": "breakfast-griddle",
+    "description": "Pancake lembut dan mengembang, pas untuk sarapan atau teman minum teh.",
+    "price": null,
+    "image": ""
+  },
+  {
+    "id": "pancake-coklat",
+    "name": "Pancake Coklat",
+    "category": "breakfast-griddle",
+    "description": "Pancake lembut rasa cokelat yang manis dan nikmat disantap hangat.",
+    "price": null,
+    "image": ""
+  },
+  {
+    "id": "chocolate-sponge",
+    "name": "Chocolate Sponge",
+    "category": "everyday-cake",
+    "description": "Bolu cokelat klasik yang ringan, empuk, dan beraroma cokelat.",
+    "price": null,
+    "image": ""
+  },
+  {
+    "id": "sponge-pandan-strawberry",
+    "name": "Sponge Pandan & Strawberry",
+    "category": "everyday-cake",
+    "description": "Sponge cake lembut perpaduan rasa pandan wangi dan stroberi manis segar.",
+    "price": null,
+    "image": ""
+  },
+  {
+    "id": "butter-marble-butter-cake",
+    "name": "Butter Marble Butter Cake",
+    "category": "everyday-cake",
+    "description": "Butter cake marmer klasik dengan rasa mentega yang kaya dan motif cokelat.",
+    "price": null,
+    "image": ""
+  },
+  {
+    "id": "banana-cake",
+    "name": "Banana Cake",
+    "category": "everyday-cake",
+    "description": "Bolu pisang homemade yang harum, lembap, dan lembut di setiap gigitan.",
+    "price": null,
+    "image": ""
+  },
+  {
+    "id": "brown-sugar-butter-cake",
+    "name": "Brown Sugar Butter Cake",
+    "category": "everyday-cake",
+    "description": "Butter cake lembut dengan aroma karamel khas brown sugar yang hangat.",
+    "price": null,
+    "image": ""
+  },
+  {
+    "id": "pandan-chiffon",
+    "name": "Pandan Chiffon",
+    "category": "everyday-cake",
+    "description": "Chiffon pandan yang ringan dan mengembang dengan aroma pandan yang wangi.",
+    "price": null,
+    "image": ""
+  },
+  {
+    "id": "strawberry-chiffon",
+    "name": "Strawberry Chiffon",
+    "category": "everyday-cake",
+    "description": "Chiffon lembut dengan rasa dan aroma stroberi yang manis segar.",
+    "price": null,
+    "image": ""
+  },
+  {
+    "id": "chocolate-chiffon",
+    "name": "Chocolate Chiffon",
+    "category": "everyday-cake",
+    "description": "Chiffon cokelat yang ringan dan empuk dengan rasa cokelat seimbang.",
+    "price": null,
+    "image": ""
+  },
+  {
+    "id": "roll-tart-bolu-gulung",
+    "name": "Roll Tart (Bolu Gulung)",
+    "category": "everyday-cake",
+    "description": "Bolu gulung lembut dengan olesan isian di dalamnya, cocok untuk suguhan atau oleh-oleh.",
+    "price": null,
+    "image": ""
+  },
+  {
+    "id": "fudgy-brownies",
+    "name": "Fudgy Brownies",
+    "category": "everyday-cake",
+    "description": "Brownies panggang bertekstur fudgy dengan rasa cokelat pekat.",
+    "price": null,
+    "image": ""
+  },
+  {
+    "id": "cake-ulang-tahun",
+    "name": "Cake Ulang Tahun",
+    "category": "whole-cake-torte",
     "description": "Kue ulang tahun dengan desain, warna, dan tulisan sesuai keinginanmu. Kirim contoh desain via WA.",
     "price": null,
     "image": ""
   },
   {
-    "id": "cake-tema-princess",
-    "name": "Cake Tema Princess",
-    "category": "ulang-tahun",
-    "description": "Kue ulang tahun bertema princess untuk si kecil. Warna dan detail bisa disesuaikan.",
+    "id": "cake-pernikahan",
+    "name": "Cake Pernikahan",
+    "category": "whole-cake-torte",
+    "description": "Kue pernikahan spesial dengan tampilan elegan yang bisa disesuaikan dengan tema acara.",
+    "price": null,
+    "image": ""
+  },
+  {
+    "id": "mazashino-cake",
+    "name": "Mazashino Cake",
+    "category": "whole-cake-torte",
+    "description": "Cake spesial berlapis lembut dengan sentuhan ceri maraschino klasik.",
+    "price": null,
+    "image": ""
+  },
+  {
+    "id": "mocca-cheese-nut-cake",
+    "name": "Mocca Cheese Nut Cake",
+    "category": "whole-cake-torte",
+    "description": "Cake rasa moka dengan perpaduan keju gurih dan taburan kacang renyah.",
+    "price": null,
+    "image": ""
+  },
+  {
+    "id": "black-forest-torte",
+    "name": "Black Forest (Torte)",
+    "category": "whole-cake-torte",
+    "description": "Torte cokelat lembut berlapis krim, taburan serutan cokelat, dan ceri di atasnya.",
+    "price": null,
+    "image": ""
+  },
+  {
+    "id": "sacher-cake-torte",
+    "name": "Sacher Cake (Torte)",
+    "category": "whole-cake-torte",
+    "description": "Torte cokelat klasik dengan lapisan selai aprikot dan balutan cokelat yang kaya rasa.",
+    "price": null,
+    "image": ""
+  },
+  {
+    "id": "cake-chocolate-torte",
+    "name": "Cake Chocolate Torte",
+    "category": "whole-cake-torte",
+    "description": "Torte cokelat berlapis lembut dengan cita rasa cokelat penuh untuk momen spesial.",
+    "price": null,
+    "image": ""
+  },
+  {
+    "id": "creme-brulee",
+    "name": "Crème Brûlée",
+    "category": "dessert",
+    "description": "Custard lembut beraroma vanila dengan lapisan gula karamel renyah di atasnya.",
+    "price": null,
+    "image": ""
+  },
+  {
+    "id": "bread-pudding",
+    "name": "Bread Pudding",
+    "category": "dessert",
+    "description": "Puding roti panggang yang hangat, lembut, dan manis gurih.",
+    "price": null,
+    "image": ""
+  },
+  {
+    "id": "bavarois-strawberry-pudding",
+    "name": "Bavarois (Strawberry Pudding)",
+    "category": "dessert",
+    "description": "Puding bavarois lembut dengan rasa stroberi yang creamy dan segar.",
+    "price": null,
+    "image": ""
+  },
+  {
+    "id": "white-chocolate-mango-panna-cotta",
+    "name": "White Chocolate & Mango Panna Cotta",
+    "category": "dessert",
+    "description": "Panna cotta lembut dengan paduan cokelat putih manis dan saus mangga segar.",
     "price": null,
     "image": ""
   }
