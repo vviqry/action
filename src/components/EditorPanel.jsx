@@ -1,0 +1,429 @@
+import { useEffect, useRef, useState } from 'react'
+import {
+  ArrowDown,
+  ArrowUp,
+  Download,
+  FileJson,
+  ImagePlus,
+  Info,
+  Pencil,
+  Plus,
+  RotateCcw,
+  Trash2,
+  X,
+} from 'lucide-react'
+import { CATEGORIES, categoryLabel, formatPrice } from '../lib/shop.js'
+import { LIMITS, parsePriceInput, uniqueId, cleanText } from '../lib/validate.js'
+import { compressToWebp } from '../lib/image.js'
+import { createZip, dataUrlToBytes, downloadBlob } from '../lib/zip.js'
+import { useModal } from '../lib/hooks.js'
+import ProductImage from './ProductImage.jsx'
+
+const PRODUCT_CATEGORIES = CATEGORIES.filter((c) => c.id !== 'semua')
+
+function randomSuffix() {
+  const b = new Uint8Array(3)
+  crypto.getRandomValues(b)
+  return Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('')
+}
+
+const btn =
+  'inline-flex items-center justify-center gap-1.5 rounded-2xl px-3 py-2 text-sm font-bold transition active:scale-[0.98] disabled:opacity-50'
+const btnPrimary = `${btn} bg-cokelat text-krem hover:bg-cokelat-700`
+const btnSoft = `${btn} bg-krem-50 text-cokelat ring-1 ring-krem-200 hover:bg-krem-200`
+const iconBtn =
+  'rounded-xl p-2 text-cokelat ring-1 ring-krem-200 bg-krem-50 hover:bg-krem-200 disabled:opacity-30 disabled:hover:bg-krem-50'
+const field =
+  'mt-1 w-full rounded-2xl border-0 bg-white px-3 py-2.5 text-base text-cokelat ring-1 ring-krem-200 placeholder:text-cokelat/45 focus:ring-2 focus:ring-karamel focus:outline-none'
+
+export default function EditorPanel({ catalog, onClose }) {
+  const { products, images, isDraft, saveDraft, resetDraft, resolveImage } = catalog
+  const [form, setForm] = useState(null) // null = daftar produk, object = sedang edit/tambah
+  const [notice, setNotice] = useState(null) // { type: 'ok' | 'error', text }
+  const headingRef = useRef(null)
+
+  useModal(true, () => (form ? setForm(null) : onClose()))
+  useEffect(() => headingRef.current?.focus(), [])
+
+  function flash(type, text) {
+    setNotice({ type, text })
+  }
+
+  function commit(nextProducts, nextImages) {
+    const err = saveDraft(nextProducts, nextImages)
+    if (err) flash('error', err)
+    return !err
+  }
+
+  function move(index, dir) {
+    const j = index + dir
+    if (j < 0 || j >= products.length) return
+    const next = [...products]
+    ;[next[index], next[j]] = [next[j], next[index]]
+    if (commit(next)) setNotice(null)
+  }
+
+  function remove(p) {
+    if (!window.confirm(`Hapus "${p.name}" dari katalog (draft)?`)) return
+    if (commit(products.filter((x) => x.id !== p.id))) flash('ok', `"${p.name}" dihapus dari draft.`)
+  }
+
+  function handleReset() {
+    if (!window.confirm('Reset semua perubahan dan kembali ke data asli (products.json)? Draft & foto baru di browser ini akan hilang.')) return
+    resetDraft()
+    setForm(null)
+    flash('ok', 'Draft dihapus. Katalog kembali ke data asli.')
+  }
+
+  function newImageFiles() {
+    return products
+      .filter((p) => p.image && images[p.image])
+      .map((p) => ({ path: `public${p.image}`, data: dataUrlToBytes(images[p.image]) }))
+  }
+
+  function productsJsonText() {
+    return `${JSON.stringify(products, null, 2)}\n`
+  }
+
+  function handleExport() {
+    try {
+      const enc = new TextEncoder()
+      const files = [{ path: 'src/data/products.json', data: enc.encode(productsJsonText()) }, ...newImageFiles()]
+      const zip = createZip(files)
+      downloadBlob(new Blob([zip], { type: 'application/zip' }), 'gudang-kue-export.zip')
+      flash(
+        'ok',
+        `Export berhasil: products.json + ${files.length - 1} foto baru. Ekstrak ZIP ke folder proyek (timpa file lama), lalu commit & push.`,
+      )
+    } catch {
+      flash('error', 'Export gagal. Coba lagi.')
+    }
+  }
+
+  function handleExportJsonOnly() {
+    downloadBlob(new Blob([productsJsonText()], { type: 'application/json' }), 'products.json')
+    flash('ok', 'products.json diunduh. Taruh di src/data/products.json.')
+  }
+
+  function handleSaveForm(values) {
+    const ids = new Set(products.map((p) => p.id))
+    const isNew = !values.id
+    const id = isNew ? uniqueId(values.name, ids) : values.id
+    let image = values.image
+    let nextImages = images
+    if (values.newImageData) {
+      image = `/images/products/${id}-${randomSuffix()}.webp`
+      nextImages = { ...images, [image]: values.newImageData }
+    }
+    const product = {
+      id,
+      name: values.name,
+      category: values.category,
+      description: values.description,
+      price: values.price,
+      image,
+    }
+    const next = isNew ? [...products, product] : products.map((p) => (p.id === id ? product : p))
+    if (commit(next, nextImages)) {
+      setForm(null)
+      flash('ok', isNew ? `"${product.name}" ditambahkan ke draft.` : `"${product.name}" disimpan ke draft.`)
+    }
+  }
+
+  return (
+    <div className="fixed inset-0 z-[60] flex justify-end bg-cokelat-700/50 backdrop-blur-sm" onClick={onClose}>
+      <aside
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="editor-title"
+        className="flex h-full w-full max-w-lg flex-col bg-krem shadow-2xl sm:rounded-l-3xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Kepala panel */}
+        <div className="flex items-start justify-between gap-3 border-b border-krem-200 px-4 pt-4 pb-3">
+          <div>
+            <h2 id="editor-title" ref={headingRef} tabIndex={-1} className="text-2xl font-semibold outline-none">
+              Mode Edit
+            </h2>
+            {isDraft ? (
+              <p className="mt-1 inline-block rounded-full bg-cokelat px-2.5 py-0.5 text-xs font-bold text-krem">
+                Draft, belum dipublikasikan
+              </p>
+            ) : (
+              <p className="mt-1 text-xs font-semibold text-cokelat/75">Belum ada perubahan. Sama dengan versi publik.</p>
+            )}
+          </div>
+          <button type="button" onClick={onClose} className={iconBtn} aria-label="Tutup mode edit (Ctrl+X)">
+            <X className="size-5" />
+          </button>
+        </div>
+
+        <div className="flex-1 overflow-y-auto px-4 py-4">
+          {notice && (
+            <p
+              role={notice.type === 'error' ? 'alert' : 'status'}
+              className={`mb-3 rounded-2xl px-3 py-2 text-sm font-semibold ${
+                notice.type === 'error' ? 'bg-red-100 text-red-900' : 'bg-krem-50 text-cokelat ring-1 ring-krem-200'
+              }`}
+            >
+              {notice.text}
+            </p>
+          )}
+
+          {form ? (
+            <ProductForm
+              key={form.id || 'new'}
+              initial={form}
+              imageSrc={resolveImage(form.image)}
+              onCancel={() => setForm(null)}
+              onSave={handleSaveForm}
+            />
+          ) : (
+            <>
+              <div className="grid grid-cols-3 gap-2">
+                <button
+                  type="button"
+                  className={btnPrimary}
+                  disabled={products.length >= LIMITS.maxProducts}
+                  onClick={() => {
+                    setNotice(null)
+                    setForm({ id: '', name: '', category: 'ulang-tahun', description: '', price: null, image: '' })
+                  }}
+                >
+                  <Plus className="size-4" /> Tambah
+                </button>
+                <button type="button" className={btnSoft} onClick={handleExport}>
+                  <Download className="size-4" /> Export
+                </button>
+                <button type="button" className={btnSoft} onClick={handleReset} disabled={!isDraft}>
+                  <RotateCcw className="size-4" /> Reset
+                </button>
+              </div>
+              <button
+                type="button"
+                onClick={handleExportJsonOnly}
+                className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-karamel underline underline-offset-2"
+              >
+                <FileJson className="size-3.5" /> Unduh products.json saja
+              </button>
+
+              <ul className="mt-4 space-y-2">
+                {products.map((p, i) => (
+                  <li key={p.id} className="flex items-center gap-3 rounded-2xl bg-krem-50 p-2 ring-1 ring-krem-200">
+                    <ProductImage src={resolveImage(p.image)} alt={p.name} className="size-14 shrink-0 rounded-xl [&_svg]:size-6 [&_span]:hidden" />
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate font-bold">{p.name}</p>
+                      <p className="truncate text-xs text-cokelat/75">
+                        {categoryLabel(p.category)} · {formatPrice(p.price)}
+                        {p.image && images[p.image] ? ' · foto baru' : ''}
+                      </p>
+                    </div>
+                    <div className="flex shrink-0 gap-1">
+                      <button type="button" className={iconBtn} onClick={() => move(i, -1)} disabled={i === 0} aria-label={`Naikkan ${p.name}`}>
+                        <ArrowUp className="size-4" />
+                      </button>
+                      <button
+                        type="button"
+                        className={iconBtn}
+                        onClick={() => move(i, 1)}
+                        disabled={i === products.length - 1}
+                        aria-label={`Turunkan ${p.name}`}
+                      >
+                        <ArrowDown className="size-4" />
+                      </button>
+                      <button type="button" className={iconBtn} onClick={() => { setNotice(null); setForm(p) }} aria-label={`Ubah ${p.name}`}>
+                        <Pencil className="size-4" />
+                      </button>
+                      <button type="button" className={`${iconBtn} text-red-800`} onClick={() => remove(p)} aria-label={`Hapus ${p.name}`}>
+                        <Trash2 className="size-4" />
+                      </button>
+                    </div>
+                  </li>
+                ))}
+                {products.length === 0 && (
+                  <li className="rounded-2xl bg-krem-50 p-4 text-center text-sm">Katalog kosong. Tekan “Tambah”.</li>
+                )}
+              </ul>
+
+              <PublishGuide />
+            </>
+          )}
+        </div>
+      </aside>
+    </div>
+  )
+}
+
+function ProductForm({ initial, imageSrc, onCancel, onSave }) {
+  const [name, setName] = useState(initial.name)
+  const [category, setCategory] = useState(initial.category)
+  const [priceText, setPriceText] = useState(initial.price ? String(initial.price) : '')
+  const [description, setDescription] = useState(initial.description)
+  const [image, setImage] = useState(initial.image)
+  const [newImageData, setNewImageData] = useState('')
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  const fileRef = useRef(null)
+
+  const preview = newImageData || (image ? imageSrc : '')
+
+  async function onPickFile(e) {
+    const file = e.target.files?.[0]
+    e.target.value = ''
+    if (!file) return
+    setError('')
+    setBusy(true)
+    try {
+      setNewImageData(await compressToWebp(file))
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Foto gagal diproses.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  function submit(e) {
+    e.preventDefault()
+    const cleanName = cleanText(name, LIMITS.nameMax)
+    if (!cleanName) return setError('Nama kue wajib diisi.')
+    if (!PRODUCT_CATEGORIES.some((c) => c.id === category)) return setError('Pilih kategori.')
+    const price = parsePriceInput(priceText)
+    if (price === undefined) return setError('Harga hanya boleh angka (maks. Rp 100.000.000), atau kosongkan untuk "Tanya harga".')
+    onSave({
+      id: initial.id,
+      name: cleanName,
+      category,
+      description: cleanText(description, LIMITS.descMax, { multiline: true }),
+      price,
+      image: newImageData ? '' : image,
+      newImageData,
+    })
+  }
+
+  return (
+    <form onSubmit={submit} className="space-y-4" noValidate>
+      <h3 className="text-xl font-semibold">{initial.id ? `Ubah: ${initial.name}` : 'Tambah produk'}</h3>
+
+      <div>
+        <span className="text-sm font-bold">Foto</span>
+        <div className="mt-1 flex items-center gap-3">
+          <ProductImage src={preview} alt={name || 'Produk'} className="size-24 shrink-0 rounded-2xl ring-1 ring-krem-200" />
+          <div className="flex flex-col items-start gap-2">
+            <button type="button" className={btnSoft} onClick={() => fileRef.current?.click()} disabled={busy}>
+              <ImagePlus className="size-4" />
+              {busy ? 'Mengompres…' : preview ? 'Ganti foto' : 'Pilih foto'}
+            </button>
+            {preview && (
+              <button
+                type="button"
+                className="text-xs font-bold text-red-800 underline underline-offset-2"
+                onClick={() => {
+                  setNewImageData('')
+                  setImage('')
+                }}
+              >
+                Hapus foto
+              </button>
+            )}
+            <span className="text-xs text-cokelat/75">JPG/PNG/WebP, maks 10 MB. Otomatis dikompres ke WebP.</span>
+          </div>
+        </div>
+        <input
+          ref={fileRef}
+          type="file"
+          accept={LIMITS.inputImageTypes.join(',')}
+          className="hidden"
+          onChange={onPickFile}
+        />
+      </div>
+
+      <label className="block">
+        <span className="text-sm font-bold">Nama kue *</span>
+        <input
+          className={field}
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          maxLength={LIMITS.nameMax}
+          required
+          placeholder="mis. Bolu Pisang"
+        />
+      </label>
+
+      <label className="block">
+        <span className="text-sm font-bold">Kategori</span>
+        <select className={field} value={category} onChange={(e) => setCategory(e.target.value)}>
+          {PRODUCT_CATEGORIES.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.label}
+            </option>
+          ))}
+        </select>
+      </label>
+
+      <label className="block">
+        <span className="text-sm font-bold">Harga (Rp)</span>
+        <input
+          className={field}
+          value={priceText}
+          onChange={(e) => setPriceText(e.target.value.slice(0, 15))}
+          inputMode="numeric"
+          placeholder='Kosongkan = "Tanya harga"'
+        />
+      </label>
+
+      <label className="block">
+        <span className="text-sm font-bold">Deskripsi</span>
+        <textarea
+          className={`${field} min-h-24`}
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
+          maxLength={LIMITS.descMax}
+          rows={3}
+        />
+        <span className="text-xs text-cokelat/70">
+          {description.length}/{LIMITS.descMax}
+        </span>
+      </label>
+
+      {error && (
+        <p role="alert" className="rounded-2xl bg-red-100 px-3 py-2 text-sm font-semibold text-red-900">
+          {error}
+        </p>
+      )}
+
+      <div className="flex gap-2">
+        <button type="submit" className={`${btnPrimary} flex-1`} disabled={busy}>
+          Simpan ke draft
+        </button>
+        <button type="button" className={btnSoft} onClick={onCancel}>
+          Batal
+        </button>
+      </div>
+    </form>
+  )
+}
+
+function PublishGuide() {
+  return (
+    <details className="mt-6 rounded-2xl bg-krem-50 p-4 ring-1 ring-krem-200" open>
+      <summary className="flex cursor-pointer items-center gap-1.5 font-bold">
+        <Info className="size-4 text-karamel" /> Cara publish lewat GitHub
+      </summary>
+      <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm leading-snug">
+        <li>Perubahan di sini hanya tersimpan di browser ini (draft), pengunjung belum melihatnya.</li>
+        <li>
+          Tekan <b>Export</b> → dapat <code>gudang-kue-export.zip</code>.
+        </li>
+        <li>
+          Ekstrak ke folder proyek & timpa file lama (<code>src/data/products.json</code> dan{' '}
+          <code>public/images/products/</code>).
+        </li>
+        <li>
+          Commit & push ke GitHub (GitHub Desktop, atau <code>git add . &amp;&amp; git commit -m &quot;update menu&quot; &amp;&amp; git push</code>).
+        </li>
+        <li>Vercel otomatis deploy ±1 menit. Setelah tampil, tekan <b>Reset</b> di sini.</li>
+      </ol>
+      <p className="mt-2 text-xs text-cokelat/75">Tanpa komputer? Upload file lewat github.com → repo → “Add file” → “Upload files”.</p>
+    </details>
+  )
+}

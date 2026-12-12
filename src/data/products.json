@@ -1,0 +1,50 @@
+[
+  {
+    "id": "black-forest",
+    "name": "Black Forest",
+    "category": "ulang-tahun",
+    "description": "Bolu cokelat lembut berlapis krim, taburan serutan cokelat, dan ceri di atasnya.",
+    "price": null,
+    "image": ""
+  },
+  {
+    "id": "bolu-pisang",
+    "name": "Bolu Pisang",
+    "category": "cake-bolu",
+    "description": "Bolu pisang homemade yang harum dan lembut, cocok untuk teman ngopi atau oleh-oleh.",
+    "price": null,
+    "image": ""
+  },
+  {
+    "id": "chiffon-pandan",
+    "name": "Chiffon Pandan",
+    "category": "cake-bolu",
+    "description": "Chiffon pandan yang ringan dan empuk dengan aroma pandan yang wangi.",
+    "price": null,
+    "image": ""
+  },
+  {
+    "id": "cake-moka-kacang",
+    "name": "Cake Moka Kacang",
+    "category": "cake-bolu",
+    "description": "Cake rasa moka dengan taburan kacang yang gurih.",
+    "price": null,
+    "image": ""
+  },
+  {
+    "id": "custom-cake-ulang-tahun",
+    "name": "Custom Cake Ulang Tahun",
+    "category": "ulang-tahun",
+    "description": "Kue ulang tahun dengan desain, warna, dan tulisan sesuai keinginanmu. Kirim contoh desain via WA.",
+    "price": null,
+    "image": ""
+  },
+  {
+    "id": "cake-tema-princess",
+    "name": "Cake Tema Princess",
+    "category": "ulang-tahun",
+    "description": "Kue ulang tahun bertema princess untuk si kecil. Warna dan detail bisa disesuaikan.",
+    "price": null,
+    "image": ""
+  }
+]
