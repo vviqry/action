@@ -1,13 +1,14 @@
 import { useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, ZoomIn } from 'lucide-react'
-import { categoryLabel, formatPrice, productWaLink } from '../lib/shop.js'
+import { categoryLabel, formatPrice } from '../lib/shop.js'
 import ProductImage from './ProductImage.jsx'
 import { WhatsAppIcon } from './icons.jsx'
 
-export default function ProductCard({ product, images = [], onZoom }) {
+export default function ProductCard({ product, images = [], onZoom, onOrder }) {
   const [idx, setIdx] = useState(0)
   const touchX = useRef(null)
   const hasPrice = formatPrice(product.price) !== 'Tanya harga'
+  const minOrder = Math.max(1, product.minOrder ?? 1)
   const count = images.length
   const safeIdx = idx < count ? idx : 0
 
@@ -105,15 +106,17 @@ export default function ProductCard({ product, images = [], onZoom }) {
           <p className={`font-display text-base font-semibold ${hasPrice ? 'text-cokelat' : 'text-karamel'}`}>
             {formatPrice(product.price)}
           </p>
-          <a
-            href={productWaLink(product.name, product.price)}
-            target="_blank"
-            rel="noopener noreferrer"
+          {minOrder > 1 && (
+            <p className="mt-0.5 text-xs font-semibold text-karamel">Min. order: {minOrder} pcs</p>
+          )}
+          <button
+            type="button"
+            onClick={() => onOrder?.(product)}
             className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-2xl bg-cokelat px-3 py-2.5 text-sm font-bold text-krem transition hover:bg-cokelat-700 active:scale-[0.98]"
           >
             <WhatsAppIcon className="size-4" />
             Pesan via WA
-          </a>
+          </button>
         </div>
       </div>
     </article>

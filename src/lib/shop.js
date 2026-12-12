@@ -27,15 +27,19 @@ export function waLink(message) {
   return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`
 }
 
-/** Pesan otomatis untuk satu produk (menyertakan harga bila tersedia). */
-export function orderMessage(productName, price = null) {
-  const priceLabel = formatPrice(price)
-  const item = priceLabel !== 'Tanya harga' ? `${productName} (${priceLabel})` : productName
-  return `Halo Gudang Kue, saya mau pesan ${item}. Untuk tanggal: ...`
+/** Pesan otomatis untuk satu produk (menyertakan jumlah, harga satuan, dan total harga). */
+export function orderMessage(productName, price = null, quantity = 1) {
+  const qty = Math.max(1, Math.floor(Number(quantity) || 1))
+  const unitPrice = formatPrice(price)
+  if (unitPrice !== 'Tanya harga') {
+    const totalPrice = formatPrice(price * qty)
+    return `Halo Gudang Kue, saya mau pesan ${productName} sebanyak ${qty} pcs (harga satuan ${unitPrice}, total ${totalPrice}). Untuk tanggal: ...`
+  }
+  return `Halo Gudang Kue, saya mau pesan ${productName} sebanyak ${qty} pcs. Untuk tanggal: ...`
 }
 
-export function productWaLink(productName, price = null) {
-  return waLink(orderMessage(productName, price))
+export function productWaLink(productName, price = null, quantity = 1) {
+  return waLink(orderMessage(productName, price, quantity))
 }
 
 export const GENERAL_WA_LINK = waLink('Halo Gudang Kue, saya mau tanya/pesan kue. Untuk tanggal: ...')

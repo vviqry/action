@@ -5,6 +5,7 @@
     "category": "bread-roti",
     "description": "Roti manis homemade yang empuk dengan tekstur lembut dan aroma panggangan hangat.",
     "price": 7000,
+    "minOrder": 8,
     "images": []
   },
   {
@@ -13,6 +14,7 @@
     "category": "bread-roti",
     "description": "Roti lembut berisi krim keju gurih dengan siraman garlic butter yang harum.",
     "price": 18000,
+    "minOrder": 3,
     "images": []
   },
   {
@@ -21,6 +23,7 @@
     "category": "bread-roti",
     "description": "Roti mentega dengan bagian luar renyah, bagian dalam lembut, dan sentuhan garam laut gurih.",
     "price": 12000,
+    "minOrder": 5,
     "images": []
   },
   {
@@ -29,6 +32,7 @@
     "category": "pastry-viennoiserie",
     "description": "Pastry berlapis yang renyah di luar dan lembut beraroma mentega di dalam.",
     "price": 15000,
+    "minOrder": 4,
     "images": []
   },
   {
@@ -37,6 +41,7 @@
     "category": "pastry-viennoiserie",
     "description": "Pastry berlapis renyah dan lembut dengan isian manis pilihan.",
     "price": 15000,
+    "minOrder": 4,
     "images": []
   },
   {
@@ -45,6 +50,7 @@
     "category": "pastry-viennoiserie",
     "description": "Roti gulung lembut beraroma kayu manis yang hangat dan manis seimbang.",
     "price": 12500,
+    "minOrder": 4,
     "images": []
   },
   {
@@ -53,6 +59,7 @@
     "category": "pastry-viennoiserie",
     "description": "Puff pastry renyah dengan isian ragout ayam yang gurih dan creamy.",
     "price": 8000,
+    "minOrder": 7,
     "images": []
   },
   {
@@ -61,6 +68,7 @@
     "category": "pastry-viennoiserie",
     "description": "Kue sus lembut berisi vla krim manis yang lumer di mulut.",
     "price": 5500,
+    "minOrder": 10,
     "images": []
   },
   {
@@ -69,6 +77,7 @@
     "category": "pastry-viennoiserie",
     "description": "Choux pastry memanjang berisi krim lembut dengan balutan glaze cokelat di atasnya.",
     "price": 10000,
+    "minOrder": 5,
     "images": []
   },
   {
@@ -77,6 +86,7 @@
     "category": "pie",
     "description": "Pie mini renyah dengan isian vla lembut dan topping buah segar.",
     "price": 5500,
+    "minOrder": 10,
     "images": []
   },
   {
@@ -85,6 +95,7 @@
     "category": "pie",
     "description": "Pie panggang renyah berisi potongan apel manis dengan aroma kayu manis hangat.",
     "price": 12500,
+    "minOrder": 4,
     "images": []
   },
   {
@@ -93,6 +104,7 @@
     "category": "breakfast-griddle",
     "description": "Waffle homemade yang renyah di luar dan lembut di dalam.",
     "price": 15000,
+    "minOrder": 4,
     "images": []
   },
   {
@@ -101,6 +113,7 @@
     "category": "breakfast-griddle",
     "description": "Pancake lembut dan mengembang, pas untuk sarapan atau teman minum teh.",
     "price": 12500,
+    "minOrder": 4,
     "images": []
   },
   {
@@ -109,6 +122,7 @@
     "category": "breakfast-griddle",
     "description": "Pancake lembut rasa cokelat yang manis dan nikmat disantap hangat.",
     "price": 15000,
+    "minOrder": 4,
     "images": []
   },
   {
@@ -117,6 +131,7 @@
     "category": "everyday-cake",
     "description": "Bolu cokelat klasik yang ringan, empuk, dan beraroma cokelat.",
     "price": 57500,
+    "minOrder": 1,
     "images": []
   },
   {
@@ -125,6 +140,7 @@
     "category": "everyday-cake",
     "description": "Sponge cake lembut perpaduan rasa pandan wangi dan stroberi manis segar.",
     "price": 52500,
+    "minOrder": 1,
     "images": []
   },
   {
@@ -133,6 +149,7 @@
     "category": "everyday-cake",
     "description": "Butter cake marmer klasik dengan rasa mentega yang kaya dan motif cokelat.",
     "price": 70000,
+    "minOrder": 1,
     "images": []
   },
   {
@@ -141,6 +158,7 @@
     "category": "everyday-cake",
     "description": "Bolu pisang homemade yang harum, lembap, dan lembut di setiap gigitan.",
     "price": 45000,
+    "minOrder": 2,
     "images": []
   },
   {
@@ -149,6 +167,7 @@
     "category": "everyday-cake",
     "description": "Butter cake lembut dengan aroma karamel khas brown sugar yang hangat.",
     "price": 65000,
+    "minOrder": 1,
     "images": []
   },
   {
@@ -157,6 +176,7 @@
     "category": "everyday-cake",
     "description": "Chiffon pandan yang ringan dan mengembang dengan aroma pandan yang wangi.",
     "price": 42500,
+    "minOrder": 2,
     "images": []
   },
   {
@@ -165,6 +185,7 @@
     "category": "everyday-cake",
     "description": "Chiffon lembut dengan rasa dan aroma stroberi yang manis segar.",
     "price": 47500,
+    "minOrder": 2,
     "images": []
   },
   {
@@ -173,6 +194,7 @@
     "category": "everyday-cake",
     "description": "Chiffon cokelat yang ringan dan empuk dengan rasa cokelat seimbang.",
     "price": 50000,
+    "minOrder": 1,
     "images": []
   },
   {
@@ -181,6 +203,7 @@
     "category": "everyday-cake",
     "description": "Bolu gulung lembut dengan olesan isian di dalamnya, cocok untuk suguhan atau oleh-oleh.",
     "price": 37500,
+    "minOrder": 2,
     "images": []
   },
   {
@@ -189,6 +212,7 @@
     "category": "everyday-cake",
     "description": "Brownies panggang bertekstur fudgy dengan rasa cokelat pekat.",
     "price": 60000,
+    "minOrder": 1,
     "images": []
   },
   {
@@ -197,6 +221,7 @@
     "category": "whole-cake-torte",
     "description": "Kue ulang tahun dengan desain, warna, dan tulisan sesuai keinginanmu. Kirim contoh desain via WA.",
     "price": 115000,
+    "minOrder": 1,
     "images": []
   },
   {
@@ -205,6 +230,7 @@
     "category": "whole-cake-torte",
     "description": "Kue pernikahan spesial dengan tampilan elegan yang bisa disesuaikan dengan tema acara.",
     "price": 1350000,
+    "minOrder": 1,
     "images": []
   },
   {
@@ -213,6 +239,7 @@
     "category": "whole-cake-torte",
     "description": "Cake spesial berlapis lembut dengan sentuhan ceri maraschino klasik.",
     "price": 155000,
+    "minOrder": 1,
     "images": []
   },
   {
@@ -221,6 +248,7 @@
     "category": "whole-cake-torte",
     "description": "Cake rasa moka dengan perpaduan keju gurih dan taburan kacang renyah.",
     "price": 147500,
+    "minOrder": 1,
     "images": []
   },
   {
@@ -229,6 +257,7 @@
     "category": "whole-cake-torte",
     "description": "Torte cokelat lembut berlapis krim, taburan serutan cokelat, dan ceri di atasnya.",
     "price": 165000,
+    "minOrder": 1,
     "images": []
   },
   {
@@ -237,6 +266,7 @@
     "category": "whole-cake-torte",
     "description": "Torte cokelat klasik dengan lapisan selai aprikot dan balutan cokelat yang kaya rasa.",
     "price": 170000,
+    "minOrder": 1,
     "images": []
   },
   {
@@ -245,6 +275,7 @@
     "category": "whole-cake-torte",
     "description": "Torte cokelat berlapis lembut dengan cita rasa cokelat penuh untuk momen spesial.",
     "price": 160000,
+    "minOrder": 1,
     "images": []
   },
   {
@@ -253,6 +284,7 @@
     "category": "dessert",
     "description": "Custard lembut beraroma vanila dengan lapisan gula karamel renyah di atasnya.",
     "price": 15000,
+    "minOrder": 4,
     "images": []
   },
   {
@@ -261,6 +293,7 @@
     "category": "dessert",
     "description": "Puding roti panggang yang hangat, lembut, dan manis gurih.",
     "price": 12500,
+    "minOrder": 4,
     "images": []
   },
   {
@@ -269,6 +302,7 @@
     "category": "dessert",
     "description": "Puding bavarois lembut dengan rasa stroberi yang creamy dan segar.",
     "price": 11000,
+    "minOrder": 5,
     "images": []
   },
   {
@@ -277,6 +311,7 @@
     "category": "dessert",
     "description": "Panna cotta lembut dengan paduan cokelat putih manis dan saus mangga segar.",
     "price": 15000,
+    "minOrder": 4,
     "images": []
   }
 ]

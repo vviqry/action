@@ -4,6 +4,7 @@ import Header from './components/Header.jsx'
 import FilterBar from './components/FilterBar.jsx'
 import ProductCard from './components/ProductCard.jsx'
 import Lightbox from './components/Lightbox.jsx'
+import OrderModal from './components/OrderModal.jsx'
 import HowToOrder from './components/HowToOrder.jsx'
 import Footer from './components/Footer.jsx'
 import FloatingWa from './components/FloatingWa.jsx'
@@ -18,6 +19,7 @@ export default function App() {
   const { products, resolveImage, isDraft } = catalog
   const [filter, setFilter] = useState('semua')
   const [zoomed, setZoomed] = useState(null)
+  const [ordering, setOrdering] = useState(null)
   const [editorOpen, setEditorOpen] = useState(false)
 
   const toggleEditor = useCallback(() => setEditorOpen((o) => !o), [])
@@ -50,6 +52,7 @@ export default function App() {
                     product={p}
                     images={p.images.map(resolveImage).filter(Boolean)}
                     onZoom={(index) => setZoomed({ product: p, index })}
+                    onOrder={setOrdering}
                   />
                 </div>
               </li>
@@ -83,6 +86,12 @@ export default function App() {
         images={zoomed ? zoomed.product.images.map(resolveImage).filter(Boolean) : []}
         initialIndex={zoomed?.index ?? 0}
         onClose={() => setZoomed(null)}
+      />
+
+      <OrderModal
+        product={ordering}
+        imageSrc={ordering ? resolveImage(ordering.images[0]) : ''}
+        onClose={() => setOrdering(null)}
       />
 
       {editorOpen && (

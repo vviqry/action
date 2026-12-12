@@ -4,6 +4,7 @@ import { PRODUCT_CATEGORY_IDS } from './shop.js'
 export const LIMITS = {
   maxProducts: 200,
   maxImagesPerProduct: 3,
+  minOrderMax: 1000,
   nameMax: 80,
   descMax: 300,
   priceMax: 100_000_000,
@@ -29,7 +30,15 @@ export function cleanText(value, max, { multiline = false } = {}) {
   return s.trim().slice(0, max)
 }
 
-/** "150.000", "Rp 150000", "" -> number | null. Mengembalikan undefined jika tidak valid. */
+/** "8", "" -> number (>= 1). Mengembalikan undefined jika tidak valid. */
+export function parseMinOrderInput(input) {
+  const s = String(input ?? '').trim()
+  if (s === '') return 1
+  if (!/^\d{1,4}$/.test(s)) return undefined
+  const n = Number(s)
+  if (n < 1 || n > LIMITS.minOrderMax) return undefined
+  return n
+}
 export function parsePriceInput(input) {
   const s = String(input ?? '').replace(/rp/i, '').replace(/[\s.,]/g, '')
   if (s === '') return null
@@ -85,6 +94,11 @@ export function validateProduct(raw) {
     if (!Number.isInteger(raw.price) || raw.price < 0 || raw.price > LIMITS.priceMax) return null
     price = raw.price > 0 ? raw.price : null
   }
+  let minOrder = 1
+  if (raw.minOrder !== undefined && raw.minOrder !== null && raw.minOrder !== '') {
+    if (!Number.isInteger(raw.minOrder) || raw.minOrder < 1 || raw.minOrder > LIMITS.minOrderMax) return null
+    minOrder = raw.minOrder
+  }
   let rawImages = []
   if (raw.images !== undefined) {
     if (!Array.isArray(raw.images)) return null
@@ -104,7 +118,7 @@ export function validateProduct(raw) {
       if (images.length >= LIMITS.maxImagesPerProduct) break
     }
   }
-  return { id, name, category: raw.category, description, price, images }
+  return { id, name, category: raw.category, description, price, minOrder, images }
 }
 
 /** Validasi daftar produk; buang yang rusak/duplikat. */

@@ -14,7 +14,7 @@ import {
   X,
 } from 'lucide-react'
 import { CATEGORIES, categoryLabel, formatPrice } from '../lib/shop.js'
-import { LIMITS, parsePriceInput, uniqueId, cleanText } from '../lib/validate.js'
+import { LIMITS, parseMinOrderInput, parsePriceInput, uniqueId, cleanText } from '../lib/validate.js'
 import { compressToWebp } from '../lib/image.js'
 import { createZip, dataUrlToBytes, downloadBlob } from '../lib/zip.js'
 import { useModal } from '../lib/hooks.js'
@@ -135,6 +135,7 @@ export default function EditorPanel({ catalog, onClose }) {
       category: values.category,
       description: values.description,
       price: values.price,
+      minOrder: values.minOrder,
       images: savedImages,
     }
     const next = isNew ? [...products, product] : products.map((p) => (p.id === id ? product : p))
@@ -201,7 +202,7 @@ export default function EditorPanel({ catalog, onClose }) {
                   disabled={products.length >= LIMITS.maxProducts}
                   onClick={() => {
                     setNotice(null)
-                    setForm({ id: '', name: '', category: PRODUCT_CATEGORIES[0]?.id ?? 'bread-roti', description: '', price: null, images: [] })
+                    setForm({ id: '', name: '', category: PRODUCT_CATEGORIES[0]?.id ?? 'bread-roti', description: '', price: null, minOrder: 1, images: [] })
                   }}
                 >
                   <Plus className="size-4" /> Tambah
@@ -229,6 +230,7 @@ export default function EditorPanel({ catalog, onClose }) {
                       <p className="truncate font-bold">{p.name}</p>
                       <p className="truncate text-xs text-cokelat/75">
                         {categoryLabel(p.category)} · {formatPrice(p.price)}
+                        {p.minOrder > 1 ? ` · Min. ${p.minOrder} pcs` : ''}
                         {p.images.length > 0 ? ` · ${p.images.length} foto` : ''}
                         {p.images.some((path) => images[path]) ? ' (baru)' : ''}
                       </p>
@@ -273,6 +275,7 @@ function ProductForm({ initial, resolveImage, onCancel, onSave }) {
   const [name, setName] = useState(initial.name)
   const [category, setCategory] = useState(initial.category)
   const [priceText, setPriceText] = useState(initial.price ? String(initial.price) : '')
+  const [minOrderText, setMinOrderText] = useState(String(Math.max(1, initial.minOrder ?? 1)))
   const [description, setDescription] = useState(initial.description)
   const [photos, setPhotos] = useState(() => (initial.images ?? []).map((path) => ({ path })))
   const [error, setError] = useState('')
@@ -323,12 +326,15 @@ function ProductForm({ initial, resolveImage, onCancel, onSave }) {
     if (!PRODUCT_CATEGORIES.some((c) => c.id === category)) return setError('Pilih kategori.')
     const price = parsePriceInput(priceText)
     if (price === undefined) return setError('Harga hanya boleh angka (maks. Rp 100.000.000), atau kosongkan untuk "Tanya harga".')
+    const minOrder = parseMinOrderInput(minOrderText)
+    if (minOrder === undefined) return setError(`Minimal order harus angka 1–${LIMITS.minOrderMax}.`)
     onSave({
       id: initial.id,
       name: cleanName,
       category,
       description: cleanText(description, LIMITS.descMax, { multiline: true }),
       price,
+      minOrder,
       photos,
     })
   }
@@ -429,16 +435,28 @@ function ProductForm({ initial, resolveImage, onCancel, onSave }) {
         </select>
       </label>
 
-      <label className="block">
-        <span className="text-sm font-bold">Harga (Rp)</span>
-        <input
-          className={field}
-          value={priceText}
-          onChange={(e) => setPriceText(e.target.value.slice(0, 15))}
-          inputMode="numeric"
-          placeholder='Kosongkan = "Tanya harga"'
-        />
-      </label>
+      <div className="grid grid-cols-2 gap-3">
+        <label className="block">
+          <span className="text-sm font-bold">Harga (Rp)</span>
+          <input
+            className={field}
+            value={priceText}
+            onChange={(e) => setPriceText(e.target.value.slice(0, 15))}
+            inputMode="numeric"
+            placeholder='Kosongkan = "Tanya harga"'
+          />
+        </label>
+        <label className="block">
+          <span className="text-sm font-bold">Min. order (pcs)</span>
+          <input
+            className={field}
+            value={minOrderText}
+            onChange={(e) => setMinOrderText(e.target.value.replace(/\D/g, '').slice(0, 4))}
+            inputMode="numeric"
+            placeholder="1"
+          />
+        </label>
+      </div>
 
       <label className="block">
         <span className="text-sm font-bold">Deskripsi</span>
