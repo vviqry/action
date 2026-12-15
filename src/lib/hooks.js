@@ -1,26 +1,30 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import originalJson from '../data/products.json'
+import { deleteDraftRecord, getDraftRecord, putDraftRecord } from './draftDb.js'
 import { validateDraft, validateProducts } from './validate.js'
 
-const STORAGE_KEY = 'gudangkue:draft:v1'
+const LEGACY_STORAGE_KEY = 'gudangkue:draft:v1'
 
 export const ORIGINAL_PRODUCTS = validateProducts(originalJson) ?? []
 
-function readDraft() {
+function removeLegacyLocalDraft() {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY)
+    window.localStorage.removeItem(LEGACY_STORAGE_KEY)
+  } catch {
+    /* ignore */
+  }
+}
+
+function readLegacyLocalDraft() {
+  try {
+    const raw = window.localStorage.getItem(LEGACY_STORAGE_KEY)
     if (!raw) return null
-    if (raw.length > 4_500_000) throw new Error('draft terlalu besar')
+    if (raw.length > 5_500_000) throw new Error('draft terlalu besar')
     const parsed = validateDraft(JSON.parse(raw))
     if (!parsed) throw new Error('draft rusak')
     return parsed
   } catch {
-    // Data rusak/tidak valid: abaikan & bersihkan supaya katalog tetap tampil normal.
-    try {
-      window.localStorage.removeItem(STORAGE_KEY)
-    } catch {
-      /* ignore */
-    }
+    removeLegacyLocalDraft()
     return null
   }
 }
@@ -31,32 +35,85 @@ function pruneImages(products, images) {
   return Object.fromEntries(Object.entries(images).filter(([path]) => used.has(path)))
 }
 
-/** Sumber data katalog: products.json asli, atau draft di localStorage (hanya browser ini). */
+/**
+ * Sumber data katalog: products.json asli, atau draft di IndexedDB browser ini
+ * (otomatis memigrasikan draft lama dari localStorage bila ada).
+ */
 export function useCatalog() {
-  const [draft, setDraft] = useState(readDraft)
+  const [draft, setDraft] = useState(readLegacyLocalDraft)
+  const draftRef = useRef(draft)
+  draftRef.current = draft
+
+  useEffect(() => {
+    let active = true
+    ;(async () => {
+      try {
+        const record = await getDraftRecord()
+        if (!active) return
+        if (record) {
+          const parsed = validateDraft(record)
+          if (parsed) {
+            setDraft(parsed)
+            removeLegacyLocalDraft()
+            return
+          }
+          await deleteDraftRecord().catch(() => {})
+        }
+        // Migrasi otomatis draft lama dari localStorage ke IndexedDB agar foto tidak hilang.
+        const legacy = draftRef.current
+        if (legacy) {
+          await putDraftRecord({
+            v: 1,
+            products: legacy.products,
+            images: legacy.images,
+            updatedAt: Date.now(),
+          })
+          removeLegacyLocalDraft()
+        }
+      } catch {
+        /* Tetap gunakan state lokal bila IndexedDB tidak tersedia. */
+      }
+    })()
+    return () => {
+      active = false
+    }
+  }, [])
 
   const products = draft?.products ?? ORIGINAL_PRODUCTS
   const images = useMemo(() => draft?.images ?? {}, [draft])
 
   /** Simpan draft baru. Mengembalikan pesan error (string) atau null bila berhasil. */
-  const saveDraft = useCallback((nextProducts, nextImages = images) => {
+  const saveDraft = useCallback(async (nextProducts, nextImages = draftRef.current?.images ?? {}) => {
     const clean = validateProducts(nextProducts) ?? []
     const value = { v: 1, products: clean, images: pruneImages(clean, nextImages), updatedAt: Date.now() }
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(value))
-    } catch {
-      return 'Penyimpanan browser penuh. Hapus beberapa foto atau Export lalu Reset.'
+      await putDraftRecord(value)
+      removeLegacyLocalDraft()
+    } catch (err) {
+      if (err?.name === 'QuotaExceededError') {
+        return 'Penyimpanan browser penuh. Hapus beberapa foto atau Export lalu Reset.'
+      }
+      // Fallback ke localStorage bila IndexedDB diblokir (mis. mode privat ketat).
+      try {
+        window.localStorage.setItem(LEGACY_STORAGE_KEY, JSON.stringify(value))
+      } catch {
+        return 'Penyimpanan browser penuh atau diblokir. Coba Export lalu Reset.'
+      }
     }
-    setDraft({ products: value.products, images: value.images })
+    const nextDraft = { products: value.products, images: value.images }
+    draftRef.current = nextDraft
+    setDraft(nextDraft)
     return null
-  }, [images])
+  }, [])
 
-  const resetDraft = useCallback(() => {
+  const resetDraft = useCallback(async () => {
+    removeLegacyLocalDraft()
     try {
-      window.localStorage.removeItem(STORAGE_KEY)
+      await deleteDraftRecord()
     } catch {
       /* ignore */
     }
+    draftRef.current = null
     setDraft(null)
   }, [])
 

@@ -59,7 +59,7 @@ Katalog memiliki **Mode Edit** bawaan langsung di browser:
    - Pilih hingga **3 foto** per produk (JPG/PNG/WebP, maks. 10 MB per foto) — foto otomatis dikompres ke **WebP** di browser, dan Anda bisa mengatur urutan foto utama.
    - Kosongkan harga agar tampil sebagai **"Tanya harga"**.
 3. **Draft lokal**:
-   - Semua perubahan otomatis tersimpan di `localStorage` browser Anda saja sebagai draft (ditandai label **"Draft, belum dipublikasikan"**). Pengunjung lain belum melihat perubahan tersebut sampai Anda mem-publish ke GitHub.
+   - Semua perubahan otomatis tersimpan di penyimpanan browser (`IndexedDB`) Anda saja sebagai draft (ditandai label **"Draft, belum dipublikasikan"**). Pengunjung lain belum melihat perubahan tersebut sampai Anda mem-publish ke GitHub.
    - Tekan **Reset** kapan saja untuk membatalkan draft dan kembali ke data asli `src/data/products.json`.
 
 ---

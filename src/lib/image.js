@@ -42,7 +42,7 @@ export function checkImageFile(file) {
 }
 
 /**
- * Kompres ke WebP, sisi terpanjang maks 1200px, ukuran akhir <= ~350 KB.
+ * Kompres ke WebP, sisi terpanjang maks 960px, target ukuran akhir <= ~120 KB.
  * Mengembalikan data URL "data:image/webp;base64,...".
  */
 export async function compressToWebp(file) {
@@ -62,12 +62,12 @@ export async function compressToWebp(file) {
     ctx.imageSmoothingQuality = 'high'
     ctx.drawImage(img, 0, 0, w, h)
 
-    for (const q of [0.82, 0.7, 0.58]) {
+    for (const q of [0.8, 0.68, 0.56, 0.45]) {
       const blob = await canvasToBlob(canvas, q)
       if (!blob || blob.type !== 'image/webp') {
         throw new Error('Browser ini tidak mendukung kompres WebP. Coba Chrome/Edge/Firefox terbaru.')
       }
-      if (blob.size <= LIMITS.outputImageMaxBytes) return blobToDataUrl(blob)
+      if (blob.size <= LIMITS.targetImageMaxBytes) return blobToDataUrl(blob)
     }
     maxDim = Math.round(maxDim * 0.75)
   }

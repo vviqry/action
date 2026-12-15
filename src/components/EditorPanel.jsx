@@ -50,28 +50,28 @@ export default function EditorPanel({ catalog, onClose }) {
     setNotice({ type, text })
   }
 
-  function commit(nextProducts, nextImages) {
-    const err = saveDraft(nextProducts, nextImages)
+  async function commit(nextProducts, nextImages) {
+    const err = await saveDraft(nextProducts, nextImages)
     if (err) flash('error', err)
     return !err
   }
 
-  function move(index, dir) {
+  async function move(index, dir) {
     const j = index + dir
     if (j < 0 || j >= products.length) return
     const next = [...products]
     ;[next[index], next[j]] = [next[j], next[index]]
-    if (commit(next)) setNotice(null)
+    if (await commit(next)) setNotice(null)
   }
 
-  function remove(p) {
+  async function remove(p) {
     if (!window.confirm(`Hapus "${p.name}" dari katalog (draft)?`)) return
-    if (commit(products.filter((x) => x.id !== p.id))) flash('ok', `"${p.name}" dihapus dari draft.`)
+    if (await commit(products.filter((x) => x.id !== p.id))) flash('ok', `"${p.name}" dihapus dari draft.`)
   }
 
-  function handleReset() {
+  async function handleReset() {
     if (!window.confirm('Reset semua perubahan dan kembali ke data asli (products.json)? Draft & foto baru di browser ini akan hilang.')) return
-    resetDraft()
+    await resetDraft()
     setForm(null)
     flash('ok', 'Draft dihapus. Katalog kembali ke data asli.')
   }
@@ -114,7 +114,7 @@ export default function EditorPanel({ catalog, onClose }) {
     flash('ok', 'products.json diunduh. Taruh di src/data/products.json.')
   }
 
-  function handleSaveForm(values) {
+  async function handleSaveForm(values) {
     const ids = new Set(products.map((p) => p.id))
     const isNew = !values.id
     const id = isNew ? uniqueId(values.name, ids) : values.id
@@ -139,7 +139,7 @@ export default function EditorPanel({ catalog, onClose }) {
       images: savedImages,
     }
     const next = isNew ? [...products, product] : products.map((p) => (p.id === id ? product : p))
-    if (commit(next, nextImages)) {
+    if (await commit(next, nextImages)) {
       setForm(null)
       flash('ok', isNew ? `"${product.name}" ditambahkan ke draft.` : `"${product.name}" disimpan ke draft.`)
     }

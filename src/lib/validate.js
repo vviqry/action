@@ -1,4 +1,4 @@
-// Validasi data produk & draft. Semua data dari localStorage / input dianggap TIDAK tepercaya.
+// Validasi data produk & draft. Semua data dari penyimpanan browser / input dianggap TIDAK tepercaya.
 import { PRODUCT_CATEGORY_IDS } from './shop.js'
 
 export const LIMITS = {
@@ -12,9 +12,11 @@ export const LIMITS = {
   // Foto: file asli maks 10 MB, tipe gambar umum saja.
   inputImageMaxBytes: 10 * 1024 * 1024,
   inputImageTypes: ['image/jpeg', 'image/png', 'image/webp'],
-  // Hasil kompres WebP disimpan sebagai data URL di localStorage.
+  // Target kompresi foto baru (~120 KB) agar ringan & cepat saat 100+ foto.
+  targetImageMaxBytes: 120 * 1024,
+  // Batas maksimal validasi draft (menjaga kompatibilitas draft lama hingga 350 KB).
   outputImageMaxBytes: 350 * 1024,
-  imageMaxDimension: 1200,
+  imageMaxDimension: 960,
 }
 
 const ID_RE = /^[a-z0-9](?:[a-z0-9-]{0,58}[a-z0-9])?$/
