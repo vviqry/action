@@ -6,7 +6,11 @@
     "description": "Roti manis homemade yang empuk dengan tekstur lembut dan aroma panggangan hangat.",
     "price": 7000,
     "minOrder": 8,
-    "images": []
+    "images": [
+      "/images/products/sweet-bread-roti-manis-2a1e65.webp",
+      "/images/products/sweet-bread-roti-manis-c196b9.webp",
+      "/images/products/sweet-bread-roti-manis-2184bd.webp"
+    ]
   },
   {
     "id": "korean-garlic-cheese-bread",
@@ -15,7 +19,11 @@
     "description": "Roti lembut berisi krim keju gurih dengan siraman garlic butter yang harum.",
     "price": 18000,
     "minOrder": 3,
-    "images": []
+    "images": [
+      "/images/products/korean-garlic-cheese-bread-23491a.webp",
+      "/images/products/korean-garlic-cheese-bread-a918db.webp",
+      "/images/products/korean-garlic-cheese-bread-94bafe.webp"
+    ]
   },
   {
     "id": "salt-bread-shio-pan",
@@ -24,7 +32,11 @@
     "description": "Roti mentega dengan bagian luar renyah, bagian dalam lembut, dan sentuhan garam laut gurih.",
     "price": 12000,
     "minOrder": 5,
-    "images": []
+    "images": [
+      "/images/products/salt-bread-shio-pan-79a938.webp",
+      "/images/products/salt-bread-shio-pan-759660.webp",
+      "/images/products/salt-bread-shio-pan-267bbb.webp"
+    ]
   },
   {
     "id": "croissant",
@@ -33,7 +45,11 @@
     "description": "Pastry berlapis yang renyah di luar dan lembut beraroma mentega di dalam.",
     "price": 15000,
     "minOrder": 4,
-    "images": []
+    "images": [
+      "/images/products/croissant-a88bb1.webp",
+      "/images/products/croissant-1c8ccc.webp",
+      "/images/products/croissant-8f11b8.webp"
+    ]
   },
   {
     "id": "danish-pastry",
@@ -42,7 +58,11 @@
     "description": "Pastry berlapis renyah dan lembut dengan isian manis pilihan.",
     "price": 15000,
     "minOrder": 4,
-    "images": []
+    "images": [
+      "/images/products/danish-pastry-665b58.webp",
+      "/images/products/danish-pastry-5b5cc6.webp",
+      "/images/products/danish-pastry-4248ac.webp"
+    ]
   },
   {
     "id": "cinnamon-roll",
@@ -51,7 +71,11 @@
     "description": "Roti gulung lembut beraroma kayu manis yang hangat dan manis seimbang.",
     "price": 12500,
     "minOrder": 4,
-    "images": []
+    "images": [
+      "/images/products/cinnamon-roll-96faf1.webp",
+      "/images/products/cinnamon-roll-9bd58c.webp",
+      "/images/products/cinnamon-roll-a31f5a.webp"
+    ]
   },
   {
     "id": "puff-pastry-chicken-ragout",
@@ -60,7 +84,11 @@
     "description": "Puff pastry renyah dengan isian ragout ayam yang gurih dan creamy.",
     "price": 8000,
     "minOrder": 7,
-    "images": []
+    "images": [
+      "/images/products/puff-pastry-chicken-ragout-1bd14e.webp",
+      "/images/products/puff-pastry-chicken-ragout-345c50.webp",
+      "/images/products/puff-pastry-chicken-ragout-27e0ac.webp"
+    ]
   },
   {
     "id": "choux-paste-kue-sus",
@@ -69,7 +97,11 @@
     "description": "Kue sus lembut berisi vla krim manis yang lumer di mulut.",
     "price": 5500,
     "minOrder": 10,
-    "images": []
+    "images": [
+      "/images/products/choux-paste-kue-sus-f258b6.webp",
+      "/images/products/choux-paste-kue-sus-e0833b.webp",
+      "/images/products/choux-paste-kue-sus-337242.webp"
+    ]
   },
   {
     "id": "eclair",
@@ -78,7 +110,11 @@
     "description": "Choux pastry memanjang berisi krim lembut dengan balutan glaze cokelat di atasnya.",
     "price": 10000,
     "minOrder": 5,
-    "images": []
+    "images": [
+      "/images/products/eclair-9d5005.webp",
+      "/images/products/eclair-8dc18f.webp",
+      "/images/products/eclair-7da69f.webp"
+    ]
   },
   {
     "id": "mini-fruit-pie",
@@ -87,7 +123,11 @@
     "description": "Pie mini renyah dengan isian vla lembut dan topping buah segar.",
     "price": 5500,
     "minOrder": 10,
-    "images": []
+    "images": [
+      "/images/products/mini-fruit-pie-66f518.webp",
+      "/images/products/mini-fruit-pie-b0a407.webp",
+      "/images/products/mini-fruit-pie-49b4dc.webp"
+    ]
   },
   {
     "id": "apple-pie",
@@ -96,7 +136,11 @@
     "description": "Pie panggang renyah berisi potongan apel manis dengan aroma kayu manis hangat.",
     "price": 12500,
     "minOrder": 4,
-    "images": []
+    "images": [
+      "/images/products/apple-pie-ae4ed5.webp",
+      "/images/products/apple-pie-ea3c2f.webp",
+      "/images/products/apple-pie-9732b0.webp"
+    ]
   },
   {
     "id": "waffle",
@@ -105,7 +149,11 @@
     "description": "Waffle homemade yang renyah di luar dan lembut di dalam.",
     "price": 15000,
     "minOrder": 4,
-    "images": []
+    "images": [
+      "/images/products/waffle-4c0975.webp",
+      "/images/products/waffle-3abf08.webp",
+      "/images/products/waffle-9bca48.webp"
+    ]
   },
   {
     "id": "pancake",
@@ -114,7 +162,11 @@
     "description": "Pancake lembut dan mengembang, pas untuk sarapan atau teman minum teh.",
     "price": 12500,
     "minOrder": 4,
-    "images": []
+    "images": [
+      "/images/products/pancake-cd7587.webp",
+      "/images/products/pancake-309363.webp",
+      "/images/products/pancake-f95aec.webp"
+    ]
   },
   {
     "id": "pancake-coklat",
@@ -123,7 +175,11 @@
     "description": "Pancake lembut rasa cokelat yang manis dan nikmat disantap hangat.",
     "price": 15000,
     "minOrder": 4,
-    "images": []
+    "images": [
+      "/images/products/pancake-coklat-862e86.webp",
+      "/images/products/pancake-coklat-77a31b.webp",
+      "/images/products/pancake-coklat-0ec18b.webp"
+    ]
   },
   {
     "id": "chocolate-sponge",
@@ -132,7 +188,11 @@
     "description": "Bolu cokelat klasik yang ringan, empuk, dan beraroma cokelat.",
     "price": 57500,
     "minOrder": 1,
-    "images": []
+    "images": [
+      "/images/products/chocolate-sponge-a9408e.webp",
+      "/images/products/chocolate-sponge-f00325.webp",
+      "/images/products/chocolate-sponge-f381e0.webp"
+    ]
   },
   {
     "id": "sponge-pandan-strawberry",
@@ -141,7 +201,11 @@
     "description": "Sponge cake lembut perpaduan rasa pandan wangi dan stroberi manis segar.",
     "price": 52500,
     "minOrder": 1,
-    "images": []
+    "images": [
+      "/images/products/sponge-pandan-strawberry-f81cc3.webp",
+      "/images/products/sponge-pandan-strawberry-2c0d3b.webp",
+      "/images/products/sponge-pandan-strawberry-e5246f.webp"
+    ]
   },
   {
     "id": "butter-marble-butter-cake",
@@ -150,7 +214,11 @@
     "description": "Butter cake marmer klasik dengan rasa mentega yang kaya dan motif cokelat.",
     "price": 70000,
     "minOrder": 1,
-    "images": []
+    "images": [
+      "/images/products/butter-marble-butter-cake-0454de.webp",
+      "/images/products/butter-marble-butter-cake-a08c92.webp",
+      "/images/products/butter-marble-butter-cake-1412d0.webp"
+    ]
   },
   {
     "id": "banana-cake",
@@ -159,7 +227,11 @@
     "description": "Bolu pisang homemade yang harum, lembap, dan lembut di setiap gigitan.",
     "price": 45000,
     "minOrder": 2,
-    "images": []
+    "images": [
+      "/images/products/banana-cake-611c17.webp",
+      "/images/products/banana-cake-0b07b6.webp",
+      "/images/products/banana-cake-f198c3.webp"
+    ]
   },
   {
     "id": "brown-sugar-butter-cake",
@@ -168,7 +240,11 @@
     "description": "Butter cake lembut dengan aroma karamel khas brown sugar yang hangat.",
     "price": 65000,
     "minOrder": 1,
-    "images": []
+    "images": [
+      "/images/products/brown-sugar-butter-cake-5b78f0.webp",
+      "/images/products/brown-sugar-butter-cake-6a82ea.webp",
+      "/images/products/brown-sugar-butter-cake-ee85a0.webp"
+    ]
   },
   {
     "id": "pandan-chiffon",
@@ -177,7 +253,11 @@
     "description": "Chiffon pandan yang ringan dan mengembang dengan aroma pandan yang wangi.",
     "price": 42500,
     "minOrder": 2,
-    "images": []
+    "images": [
+      "/images/products/pandan-chiffon-fca979.webp",
+      "/images/products/pandan-chiffon-2aca28.webp",
+      "/images/products/pandan-chiffon-576889.webp"
+    ]
   },
   {
     "id": "strawberry-chiffon",
@@ -186,7 +266,11 @@
     "description": "Chiffon lembut dengan rasa dan aroma stroberi yang manis segar.",
     "price": 47500,
     "minOrder": 2,
-    "images": []
+    "images": [
+      "/images/products/strawberry-chiffon-83ea9b.webp",
+      "/images/products/strawberry-chiffon-f9eac0.webp",
+      "/images/products/strawberry-chiffon-0f7eb9.webp"
+    ]
   },
   {
     "id": "chocolate-chiffon",
@@ -195,7 +279,11 @@
     "description": "Chiffon cokelat yang ringan dan empuk dengan rasa cokelat seimbang.",
     "price": 50000,
     "minOrder": 1,
-    "images": []
+    "images": [
+      "/images/products/chocolate-chiffon-e9cccb.webp",
+      "/images/products/chocolate-chiffon-63f4f0.webp",
+      "/images/products/chocolate-chiffon-a08b89.webp"
+    ]
   },
   {
     "id": "roll-tart-bolu-gulung",
@@ -204,7 +292,11 @@
     "description": "Bolu gulung lembut dengan olesan isian di dalamnya, cocok untuk suguhan atau oleh-oleh.",
     "price": 37500,
     "minOrder": 2,
-    "images": []
+    "images": [
+      "/images/products/roll-tart-bolu-gulung-de0df9.webp",
+      "/images/products/roll-tart-bolu-gulung-666ad8.webp",
+      "/images/products/roll-tart-bolu-gulung-abdfda.webp"
+    ]
   },
   {
     "id": "fudgy-brownies",
@@ -213,7 +305,11 @@
     "description": "Brownies panggang bertekstur fudgy dengan rasa cokelat pekat.",
     "price": 60000,
     "minOrder": 1,
-    "images": []
+    "images": [
+      "/images/products/fudgy-brownies-ed14a3.webp",
+      "/images/products/fudgy-brownies-246377.webp",
+      "/images/products/fudgy-brownies-b813d1.webp"
+    ]
   },
   {
     "id": "cake-ulang-tahun",
@@ -222,7 +318,11 @@
     "description": "Kue ulang tahun dengan desain, warna, dan tulisan sesuai keinginanmu. Kirim contoh desain via WA.",
     "price": 115000,
     "minOrder": 1,
-    "images": []
+    "images": [
+      "/images/products/cake-ulang-tahun-94ff94.webp",
+      "/images/products/cake-ulang-tahun-509003.webp",
+      "/images/products/cake-ulang-tahun-188300.webp"
+    ]
   },
   {
     "id": "cake-pernikahan",
@@ -231,7 +331,11 @@
     "description": "Kue pernikahan spesial dengan tampilan elegan yang bisa disesuaikan dengan tema acara.",
     "price": 1350000,
     "minOrder": 1,
-    "images": []
+    "images": [
+      "/images/products/cake-pernikahan-6cd61f.webp",
+      "/images/products/cake-pernikahan-163b2b.webp",
+      "/images/products/cake-pernikahan-d823a9.webp"
+    ]
   },
   {
     "id": "mazashino-cake",
@@ -240,7 +344,11 @@
     "description": "Cake spesial berlapis lembut dengan sentuhan ceri maraschino klasik.",
     "price": 155000,
     "minOrder": 1,
-    "images": []
+    "images": [
+      "/images/products/mazashino-cake-3a82c6.webp",
+      "/images/products/mazashino-cake-a4f7fa.webp",
+      "/images/products/mazashino-cake-afef84.webp"
+    ]
   },
   {
     "id": "mocca-cheese-nut-cake",
@@ -249,7 +357,11 @@
     "description": "Cake rasa moka dengan perpaduan keju gurih dan taburan kacang renyah.",
     "price": 147500,
     "minOrder": 1,
-    "images": []
+    "images": [
+      "/images/products/mocca-cheese-nut-cake-34ba5a.webp",
+      "/images/products/mocca-cheese-nut-cake-1a3ba6.webp",
+      "/images/products/mocca-cheese-nut-cake-ec1a4e.webp"
+    ]
   },
   {
     "id": "black-forest-torte",
@@ -258,7 +370,11 @@
     "description": "Torte cokelat lembut berlapis krim, taburan serutan cokelat, dan ceri di atasnya.",
     "price": 165000,
     "minOrder": 1,
-    "images": []
+    "images": [
+      "/images/products/black-forest-torte-b78d7e.webp",
+      "/images/products/black-forest-torte-04438c.webp",
+      "/images/products/black-forest-torte-421bbe.webp"
+    ]
   },
   {
     "id": "sacher-cake-torte",
@@ -267,7 +383,11 @@
     "description": "Torte cokelat klasik dengan lapisan selai aprikot dan balutan cokelat yang kaya rasa.",
     "price": 170000,
     "minOrder": 1,
-    "images": []
+    "images": [
+      "/images/products/sacher-cake-torte-5ef745.webp",
+      "/images/products/sacher-cake-torte-16ca14.webp",
+      "/images/products/sacher-cake-torte-768869.webp"
+    ]
   },
   {
     "id": "cake-chocolate-torte",
@@ -276,7 +396,11 @@
     "description": "Torte cokelat berlapis lembut dengan cita rasa cokelat penuh untuk momen spesial.",
     "price": 160000,
     "minOrder": 1,
-    "images": []
+    "images": [
+      "/images/products/cake-chocolate-torte-af2f71.webp",
+      "/images/products/cake-chocolate-torte-bb18d4.webp",
+      "/images/products/cake-chocolate-torte-2c92de.webp"
+    ]
   },
   {
     "id": "creme-brulee",
@@ -285,7 +409,11 @@
     "description": "Custard lembut beraroma vanila dengan lapisan gula karamel renyah di atasnya.",
     "price": 15000,
     "minOrder": 4,
-    "images": []
+    "images": [
+      "/images/products/creme-brulee-2c87eb.webp",
+      "/images/products/creme-brulee-65bc7f.webp",
+      "/images/products/creme-brulee-531046.webp"
+    ]
   },
   {
     "id": "bread-pudding",
@@ -294,7 +422,11 @@
     "description": "Puding roti panggang yang hangat, lembut, dan manis gurih.",
     "price": 12500,
     "minOrder": 4,
-    "images": []
+    "images": [
+      "/images/products/bread-pudding-61cf2b.webp",
+      "/images/products/bread-pudding-8f0340.webp",
+      "/images/products/bread-pudding-9a71e8.webp"
+    ]
   },
   {
     "id": "bavarois-strawberry-pudding",
@@ -303,7 +435,11 @@
     "description": "Puding bavarois lembut dengan rasa stroberi yang creamy dan segar.",
     "price": 11000,
     "minOrder": 5,
-    "images": []
+    "images": [
+      "/images/products/bavarois-strawberry-pudding-a2717e.webp",
+      "/images/products/bavarois-strawberry-pudding-df51d0.webp",
+      "/images/products/bavarois-strawberry-pudding-c27c0d.webp"
+    ]
   },
   {
     "id": "white-chocolate-mango-panna-cotta",
@@ -312,6 +448,10 @@
     "description": "Panna cotta lembut dengan paduan cokelat putih manis dan saus mangga segar.",
     "price": 15000,
     "minOrder": 4,
-    "images": []
+    "images": [
+      "/images/products/white-chocolate-mango-panna-cotta-65b72c.webp",
+      "/images/products/white-chocolate-mango-panna-cotta-468093.webp",
+      "/images/products/white-chocolate-mango-panna-cotta-80bc1f.webp"
+    ]
   }
 ]

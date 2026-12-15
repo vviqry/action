@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import {
   CATEGORIES,
   WA_NUMBER,
@@ -50,7 +50,10 @@ test('data awal products.json valid dan berisi 35 produk dalam 7 kategori', () =
     assert.ok(Number.isInteger(p.minOrder) && p.minOrder >= 1)
     assert.ok(p.price * p.minOrder >= 50000, `${p.name} total minimal harus >= Rp 50.000`)
     assert.match(formatPrice(p.price), /^Rp \d{1,3}(?:\.\d{3})*$/)
-    assert.deepEqual(p.images, [])
+    assert.equal(p.images.length, 3, `${p.name} harus punya 3 foto`)
+    for (const imgPath of p.images) {
+      assert.ok(existsSync(new URL(`../public${imgPath}`, import.meta.url)), `File foto tidak ditemukan: ${imgPath}`)
+    }
   }
   const byId = Object.fromEntries(validated.map((p) => [p.id, p]))
   assert.equal(byId['sweet-bread-roti-manis'].price, 7000)
